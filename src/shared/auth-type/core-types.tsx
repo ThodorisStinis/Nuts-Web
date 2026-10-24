@@ -1,0 +1,13 @@
+export type CurrentChoiceProps = {
+  head1?: string;
+  head2?: string;
+  head3?: string;
+  head4?: string;
+  head5?: string;
+  head6?: string;
+};
+
+export type ProductObjects = {
+  image: string;
+  name: string;
+};

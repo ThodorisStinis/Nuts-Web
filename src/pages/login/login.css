@@ -1,0 +1,103 @@
+.login-page-container {
+  margin: 15px 5px 5px 5px;
+}
+
+.login-form-container,
+.created-form-container,
+.recovery-form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px;
+}
+.recovery-form-container {
+  padding-left: 50px;
+}
+
+.login-form-container > * {
+  margin: 4px;
+}
+
+.login-input,
+.create-input,
+.recovery-input {
+  padding: 10px;
+  font-size: 22px;
+  font-weight: bold;
+  border: 2px solid var(--color-grey);
+  border-radius: 15px;
+  min-width: 300px;
+}
+
+.created-button,
+.button-create-account,
+.button-verify {
+  padding: 10px;
+  font-size: 22px;
+  font-weight: bold;
+  border: 2px solid var(--color-grey);
+  border-radius: 15px;
+  width: 150px;
+  margin: 0 2px 0 0;
+}
+.button-create-account {
+  width: 190px;
+}
+
+.created-button:hover {
+  cursor: pointer;
+  background-color: var(--color-grey);
+}
+
+.login-core-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.user-button {
+  font-size: 17px;
+  padding: 9px;
+  margin: 0 2px;
+  border: 2px solid var(--color-grey);
+  background-color: transparent;
+  border-radius: 5px;
+}
+.user-button:hover {
+  background-color: var(--color-grey);
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.created-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 500px;
+  margin-left: 190px;
+  padding: 0 30px;
+  background-color: var(--color-grey);
+  border: 3px solid var(--color-grey);
+}
+
+.create-input {
+  margin-bottom: 7px;
+}
+
+.button-create-account {
+  min-width: 300px;
+}
+
+.recovery-input {
+  width: 400px;
+  margin-bottom: 5px;
+}
+
+.button-verify {
+  width: 400px;
+}
+
+.recovery-paragraph {
+  margin-top: 70px;
+  width: 300px;
+}

@@ -1,0 +1,68 @@
+.storePage-container {
+  display: flex;
+  flex-direction: column;
+  margin-top: 15px;
+}
+
+.shop-image {
+  width: 700px;
+}
+
+.info-container {
+  display: flex;
+}
+
+.details-container {
+  padding-left: 30px;
+}
+
+.info-header {
+  font-size: 27px;
+}
+
+.number-span,
+.adress-span,
+.workTime-span,
+.email-span {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.details-container div {
+  margin-bottom: 7px;
+}
+
+.more-info-button {
+  padding: 20px;
+  border-radius: 22px;
+  margin: 20px 0 0 10px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid var(--color-gold);
+  background-color: transparent;
+}
+
+.more-info-button:hover {
+  background-color: var(--color-gold);
+  transition-duration: 0.3s;
+  color: hsl(0, 0%, 100%);
+}
+
+.info {
+  padding-top: 40px;
+  margin-top: 30px;
+}
+
+.shopPhoto {
+  width: 230px;
+}
+
+.created-by-more-button img {
+  margin: 10px 0 0 16.5px;
+}
+
+.created-by-more-button img:hover {
+  cursor: pointer;
+  border: 2px solid var(--color-grey);
+}

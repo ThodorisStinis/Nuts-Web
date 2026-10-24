@@ -1,0 +1,127 @@
+.header-choices-container {
+  display: flex;
+  justify-content: center;
+}
+
+.header-choices-container button {
+  border: 2px solid var(--color-gold);
+  border-radius: 30px;
+  background-color: transparent;
+  padding: 14px 20px;
+  margin: 10px 10px 0 0;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.header-choices-container button:hover {
+  cursor: pointer;
+  background-color: var(--color-gold);
+  color: white;
+}
+
+.sort-by-container {
+  display: flex;
+  justify-content: flex-end;
+  margin: 35px 70px 15px 0;
+}
+.sort-by-container::before {
+  content: "↑↓";
+  align-self: center;
+  height: 36px;
+  font-size: 30px;
+  margin-right: 5px;
+}
+
+.sort-by-container select {
+  padding: 10px 75px 10px 10px;
+  font-size: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.193);
+  border-radius: 30px;
+}
+
+.sub-category-products-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sub-category-products-container img {
+  width: 330px;
+  height: 330px;
+}
+
+.sub-category-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2px solid var(--color-grey);
+  padding: 1px;
+}
+
+.sub-category-container:hover {
+  transform: scale(105%);
+  transition: 0.3s;
+  cursor: pointer;
+  background-color: white;
+}
+
+.manage-product-buttons {
+  display: flex;
+  align-items: center;
+  margin: 8px 0;
+}
+.quantity-container {
+  display: flex;
+  border: 1px solid rgb(230, 224, 224);
+  border-radius: 15px;
+}
+
+.quantity-outcome-paragraph {
+  margin: auto 4px;
+}
+
+.quantity-button {
+  padding: 10px;
+  width: 40px;
+  height: 50px;
+  font-weight: bold;
+  background-color: rgb(236, 233, 233);
+  border: none;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.quantity-button:hover {
+  background-color: hsl(0, 0%, 0%);
+  color: hsl(0, 0%, 100%);
+}
+.add-cart-button {
+  width: 40px;
+  height: 40px;
+  margin-left: 5px;
+}
+
+.tag-price {
+  margin: 7px 0;
+  font-size: 19px;
+}
+.product-label {
+  margin: 8px 0 0 0;
+  font-size: 20px;
+  max-width: 300px;
+  text-align: center;
+}
+
+.product-starter-price-label {
+  font-weight: bold;
+  font-size: 15px;
+  color: rgb(169, 164, 164);
+}
+
+.select-measurement {
+  padding: 10px 40px;
+  border: 2px solid var(--color-gold);
+  border-radius: 50px;
+  font-size: 15px;
+}

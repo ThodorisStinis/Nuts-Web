@@ -1,0 +1,26 @@
+.company-button-list {
+  padding-bottom: 10px;
+  list-style-type: "˃  ";
+  font-size: 15px;
+}
+
+.poducts-label {
+  font-size: 30px;
+  padding-left: 60px;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.3) 20%,
+    rgb(231, 231, 208) 80%
+  );
+}
+
+.company-button-list a {
+  text-decoration: none;
+  color: black;
+  font-size: 19px;
+}
+
+a:hover {
+  transition: 0.25s;
+  color: var(--color-gold);
+}

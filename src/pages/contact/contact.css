@@ -1,0 +1,71 @@
+.midle-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+.midle-container div {
+  border: 2px solid var(--color-gold);
+  margin: 8px;
+  border-radius: 35px;
+  width: 33%;
+  min-height: 240px;
+  padding: 20px 30px;
+}
+.midle-container div:hover {
+  transition: 0.3s;
+  background-color: hsl(0, 0%, 73%);
+}
+
+.midle-container span {
+  font-size: 40px;
+  border: 2px solid var(--color-grey);
+  border-radius: 100px;
+  padding: 12px;
+  background-color: var(--color-gold);
+}
+
+.tag-container {
+  color: var(--color-gold);
+  font-weight: bold;
+  font-size: 22px;
+  margin-top: 30px;
+}
+
+.info-container {
+  font-size: 17px;
+}
+
+.map-extra-info-container {
+  margin-top: 20px;
+  display: flex;
+}
+
+.map-extra-info-container iframe {
+  width: 500px;
+  height: 405px;
+  border: none;
+}
+
+.request-form {
+  display: flex;
+  flex-direction: column;
+  margin-left: 20px;
+}
+.request-form > * {
+  margin-bottom: 8px;
+  font-size: 20px;
+  padding: 8px;
+  border: 2px solid var(--color-grey);
+  border-radius: 20px;
+  min-width: 600px;
+}
+
+.submit-button {
+  height: 60px;
+}
+
+.submit-button:hover {
+  background-color: var(--color-gold);
+  cursor: pointer;
+}

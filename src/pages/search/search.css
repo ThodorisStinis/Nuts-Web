@@ -1,0 +1,24 @@
+.search-main-container {
+  margin-bottom: 20px;
+  display: flex;
+}
+
+.search-form-container {
+  margin: 22px 40px 0 20px;
+}
+
+.search-form-input {
+  border: 2px solid var(--color-gold);
+  border-radius: 50px;
+  padding: 14px;
+  font-size: 20px;
+  width: 700px;
+  margin-right: 5px;
+}
+
+.search-form-button {
+  border: 2px solid var(--color-gold);
+  border-radius: 50px;
+  padding: 14px 20px;
+  font-size: 20px;
+}

@@ -1,0 +1,27 @@
+.homePhoto {
+  width: 900px;
+}
+
+.photo-container {
+  display: flex;
+  justify-content: center;
+  background-color: var(--color-black);
+  margin: 10px 0 2px 0;
+}
+
+.left-button {
+  padding: 15px;
+  width: fit-content;
+  height: fit-content;
+  align-self: center;
+}
+.right-button {
+  padding: 15px;
+  width: fit-content;
+  height: fit-content;
+  align-self: center;
+}
+
+.home-photo-container {
+  margin: 0 120px 0 120px;
+}

@@ -1,0 +1,61 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-black: hsl(0, 0%, 20%);
+  --color-gold: hsl(51, 100%, 50%);
+  --color-white: hsla(0, 0%, 95%, 0.95);
+  --color-grey: hsla(0, 30%, 83%, 0.835);
+}
+
+.header-list li {
+  position: relative;
+}
+
+.top-left-label {
+  font-size: 30px;
+  margin-left: 10px;
+}
+
+.sectionName-label {
+  color: white;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-white);
+  padding: 10px;
+  border: 1px solid var(--color-black);
+}
+
+.dropdown-menu a {
+  padding: 8px 12px;
+  text-decoration: none;
+  color: var(--color-black);
+}
+
+.top-left-label-container {
+  align-self: flex-start;
+  font-size: 25px;
+  margin: 20px;
+  font-weight: bold;
+}
+
+.line-after::after,
+.line-before::before {
+  content: "";
+  align-self: center;
+  flex: 1;
+  height: 1px;
+  margin: 0 20px;
+  background-color: hsl(0, 0%, 0%);
+}
