@@ -9,43 +9,54 @@ import rigaKoupa from "../../../../shared/photos/drinks/alcohol/riga-koupa.jpg";
 import vivliaXwraRoze from "../../../../shared/photos/drinks/alcohol/vivlia-xwra-roze.jpg";
 import Header from "../../../../core/header/header";
 import Footer from "../../../../core/footer/footer";
-import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
 import type {
   CurrentChoiceProps,
   ProductObjects,
 } from "../../../../shared/auth-type/core-types.tsx";
+import useAuth from "../../../../shared/auth-type/useAuth.tsx";
+import {
+  ShowCurrentChoiceInformation,
+  CartButtonsManager,
+  CalculatePrice,
+} from "./general.tsx";
+import { ShowPriceByChoice } from "./general.tsx";
 
 function DrinksCategory({
-  head1 = "ΚΑΦΕΣ",
-  head2 = "ΠΟΤΑ",
+  head1 = "Καφές",
+  head2 = "Ποτά",
 }: CurrentChoiceProps) {
+  const { quantityPrice, setQuantityPrice } = useAuth();
   const [choosenCategory, setChoosenCategory] = useState<ProductObjects[]>([]);
-  const [quantity, setQuantity] = useState(1);
 
   function drinks() {
     return (
       <>
         {head1 !== "" && (
           <button
+            className="head-buttons"
             onClick={() =>
               ShowCurrentChoiceInformation(
                 setChoosenCategory,
                 {
                   image: cocoa,
                   name: "Κακάο ΙΟΝ",
+                  price: 11,
                 },
                 {
                   image: darkCocoa,
                   name: "Σκούρο Κακάο ΙΟΝ",
+                  price: 29,
                 },
                 {
                   image: greekCoffee,
                   name: "Ελληνικός καφές χύμα",
+                  price: 16,
                 },
                 {
                   image: filterCoffee,
                   name: "Καφές Φίλτρου Decaf",
+                  price: 9,
                 },
               )
             }
@@ -55,28 +66,34 @@ function DrinksCategory({
         )}
         {head2 !== "" && (
           <button
+            className="head-buttons"
             onClick={() =>
               ShowCurrentChoiceInformation(
                 setChoosenCategory,
                 {
                   image: ktimaAlfaLeukoa,
                   name: "Κτήμα Άλφα Λευκό",
+                  price: 24,
                 },
                 {
                   image: ntamaKoupa,
                   name: "Ντάμα Κούπα",
+                  price: 12,
                 },
                 {
                   image: paragkaKokkino,
                   name: "Παράγκα Κόκκινο",
+                  price: 11,
                 },
                 {
                   image: rigaKoupa,
                   name: "Ρήγα Κούπα",
+                  price: 13,
                 },
                 {
                   image: vivliaXwraRoze,
                   name: "Βιβλία Χώρα Ροζέ",
+                  price: 9,
                 },
               )
             }
@@ -88,62 +105,41 @@ function DrinksCategory({
     );
   }
 
-  function ShowCurrentChoiceInformation(
-    setChoosenCategory: Dispatch<SetStateAction<ProductObjects[]>>,
-    ...products: ProductObjects[]
-  ) {
-    setChoosenCategory([...products]);
-  }
-
-  function addQuantity() {
-    setQuantity((prev) => prev + 1);
-  }
-
-  function decreaseQuantity() {
-    if (quantity >= 2) {
-      setQuantity((prev) => prev - 1);
-    }
-  }
-
   return (
     <>
       <Header sectionName="ΡΟΦΗΜΑΤΑ" />
       <div className="header-choices-container">{drinks()}</div>
-      <div className="sort-by-container">
-        <select>
-          <option value="high">Τιμή: Χαμηλή</option>
-          <option value="low">Τιμή: Υψηλή</option>
-          <option value="old">Απο: Παλαιότερα</option>
-          <option value="new">Απο: Νεότερα</option>
-        </select>
-      </div>
+      {<ShowPriceByChoice />}
       <div className="sub-category-products-container">
         {choosenCategory.map((subCategory, coordinates) => (
           <div key={coordinates} className="sub-category-container">
             <img src={subCategory.image} alt="picture..." />
             <p className="product-label">{subCategory.name}</p>
-            <p className="product-starter-price-label">Τιμή Κιλού: 4,7€/kg </p>
-            <p className="tag-price">price: Current</p>
-            <select className="select-measurement">
-              <option value="150">150 gr</option>
-              <option value="250">250 gr</option>
-              <option value="500">500 gr</option>
-              <option value="1000">1000 gr</option>
-            </select>
-            <div className="manage-product-buttons">
-              <div className="quantity-container">
-                <button className="quantity-button" onClick={decreaseQuantity}>
-                  -
-                </button>
-                <p className="quantity-outcome-paragraph">{quantity}</p>
-                <button className="quantity-button" onClick={addQuantity}>
-                  +
-                </button>
-              </div>
-              <div>
-                <button className="add-cart-button">🧺</button>
-              </div>
+            <div className="product-starter-price-label">
+              <p>Τιμή:</p>
+              <p>{subCategory.price}</p>
+              <p>€/kg</p>
             </div>
+            <p className="tag-price">
+              {quantityPrice[subCategory.name] ?? subCategory.price.toFixed(2)}
+            </p>
+            <select
+              className="select-measurement"
+              onChange={(e) =>
+                CalculatePrice(
+                  subCategory.name,
+                  Number(e.target.value),
+                  subCategory.price,
+                  setQuantityPrice,
+                )
+              }
+            >
+              <option value={150}>150 gr</option>
+              <option value={250}>250 gr</option>
+              <option value={500}>500 gr</option>
+              <option value={1000}>1000 gr</option>
+            </select>
+            <CartButtonsManager />
           </div>
         ))}
       </div>

@@ -44,7 +44,12 @@ function CreateNewAccount() {
         <button
           type="submit"
           className="button-create-account"
-          onClick={() => setUserChoice("create-account")}
+          onClick={() => {
+            setUserChoice("create-account");
+            alert(
+              " ~~~~~~> Your account has been successfully created! <~~~~~~ ",
+            );
+          }}
         >
           Create Account
         </button>

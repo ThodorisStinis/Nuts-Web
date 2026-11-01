@@ -1,0 +1,25 @@
+.delivery-methods-main-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.content-container {
+  max-width: 800px;
+  margin-left: 10px;
+}
+
+.product-list-container {
+  margin-right: 20px;
+}
+
+.content-container p {
+  font-size: 18px;
+  line-height: 32px;
+  margin-top: 26px;
+}
+
+.content-container-header {
+  font-weight: bold;
+  font-size: 22px;
+  line-height: 40px;
+}

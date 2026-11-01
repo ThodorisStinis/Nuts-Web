@@ -1,14 +1,11 @@
 import { Link } from "react-router-dom";
 import { headerButtons, rightHeaderButtons } from "./header.config";
-import useAuth from "../../shared/auth-type/useAuth";
 
 type HeaderProps = {
   sectionName: string;
 };
 
 function Header({ sectionName }: HeaderProps) {
-  const { setCategoryChoice, setHeaderChoice } = useAuth();
-
   return (
     <>
       <nav className="header-nav-container">
@@ -17,7 +14,11 @@ function Header({ sectionName }: HeaderProps) {
             <ul className="header-list">
               {headerButtons.map((headButs) => (
                 <li key={headButs.id} className="header-item">
-                  <Link className={headButs.id} to={headButs.navigateUrl ?? ""}>
+                  <Link
+                    className={headButs.id}
+                    to={headButs.navigateUrl ?? ""}
+                    onClick={() => window.scrollTo(0, 0)}
+                  >
                     {headButs.title}
                   </Link>
 
@@ -34,12 +35,7 @@ function Header({ sectionName }: HeaderProps) {
                               >
                                 <Link
                                   to={innerSubBut.navigateUrl ?? ""}
-                                  onClick={() =>
-                                    console.log(
-                                      setCategoryChoice(innerSubBut.id),
-                                      setHeaderChoice(innerSubBut.title),
-                                    )
-                                  }
+                                  onClick={() => window.scrollTo(0, 0)}
                                 >
                                   {innerSubBut.title}
                                 </Link>
@@ -59,7 +55,12 @@ function Header({ sectionName }: HeaderProps) {
           <div className="header-second-area">
             {rightHeaderButtons.map((btn) => (
               <ul key={btn.id} className="right-header-button">
-                <Link to={btn.navigateUrl ?? ""}>{btn.title}</Link>
+                <Link
+                  to={btn.navigateUrl ?? ""}
+                  onClick={() => window.scrollTo(0, 0)}
+                >
+                  {btn.title}
+                </Link>
               </ul>
             ))}
           </div>

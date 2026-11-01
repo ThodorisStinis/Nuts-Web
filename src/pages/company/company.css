@@ -7,7 +7,12 @@
 .main-company-container {
   display: flex;
   justify-content: center;
-  margin-bottom: 20px;
+
+  margin: 20px 0 20px 0;
+}
+
+.photo-content-container {
+  max-width: 890px;
 }
 
 .storePhoto {
@@ -17,22 +22,6 @@
 .company-products-container {
   align-self: flex-start;
   padding-left: 20px;
-}
-
-.form-container {
-  display: flex;
-  justify-content: end;
-  margin: 0 30px 20px 0;
-}
-
-.company-form-button {
-  padding: 3px 10px;
-  margin-left: 5px;
-  font-size: 20px;
-}
-.company-form-input {
-  font-size: 22px;
-  padding: 4px;
 }
 
 .top-left-label-container {

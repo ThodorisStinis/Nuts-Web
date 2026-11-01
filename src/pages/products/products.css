@@ -51,6 +51,7 @@ div .inner-category-container {
   border-radius: 30px;
   color: var(--color-white);
   align-self: flex-end;
+  text-decoration: none;
 }
 
 .inner-more-product-button:hover {

@@ -1,0 +1,21 @@
+.termsAndConditionImg {
+  width: 800px;
+}
+
+.terms-main-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.terms-info-container {
+  max-width: 775px;
+  margin: 32px 0 0 15px;
+}
+
+.terms-info-container p {
+  font-size: 18px;
+}
+
+.terms-product-container {
+  margin-right: 20px;
+}

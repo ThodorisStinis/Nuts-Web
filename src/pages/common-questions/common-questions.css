@@ -1,0 +1,37 @@
+.common-questions-main-container {
+  display: flex;
+}
+
+.common-questions-buttons-container {
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+  margin: 30px 40px 0 10px;
+}
+
+.question-buttons {
+  width: 90%;
+  height: 80px;
+  margin-bottom: 20px;
+  padding-left: 30px;
+  font-size: clamp(10px, 2.5cqw, 20px);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.question-buttons:hover {
+  cursor: pointer;
+  color: var(--color-gold);
+  background-color: black;
+}
+
+.show-content {
+  margin: 0 0 25px 15px;
+  width: 80%;
+  font-size: 19px;
+}
+
+.show-hide-icon {
+  font-size: 25px;
+  margin-right: 10px;
+}

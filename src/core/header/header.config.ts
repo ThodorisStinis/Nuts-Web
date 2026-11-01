@@ -4,17 +4,17 @@ export const rightHeaderButtons: NavButton[] = [
   {
     id: "search",
     title: "🔍",
-    navigateUrl: "/search",
+    navigateUrl: "/αναζήτηση",
   },
   {
     id: "basket",
     title: "🛒",
-    navigateUrl: "/cart",
+    navigateUrl: "/καλάθι",
   },
   {
     id: "login",
     title: "🔐",
-    navigateUrl: "/login",
+    navigateUrl: "/λογαριασμός",
   },
 ];
 
@@ -22,17 +22,17 @@ export const headerButtons: NavButton[] = [
   {
     id: "home",
     title: "Αρχική",
-    navigateUrl: "/",
+    navigateUrl: "/αρχική",
   },
   {
     id: "company",
-    title: "Εταιρία",
-    navigateUrl: "/company",
+    title: "Εταιρεία",
+    navigateUrl: "/εταιρεία",
   },
   {
     id: "products",
     title: "Προϊόντα",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
     children: [
       {
         id: "nuts",
@@ -41,22 +41,22 @@ export const headerButtons: NavButton[] = [
           {
             id: "nuts-0",
             title: "Ωμοί ξηροί καρποί",
-            navigateUrl: "/products/category/Ξηροί-καρποί",
+            navigateUrl: "/προϊόντα/ξηροί-καρποί?category=1",
           },
           {
             id: "nuts-1",
             title: "Ψημένοι Ξηροί Καρποί",
-            navigateUrl: "/products/category/Ξηροί-Καρποί",
+            navigateUrl: "/προϊόντα/ξηροί-καρποί",
           },
           {
             id: "nuts-2",
             title: "Ξηροί Καρποί Καραμελωμένοι",
-            navigateUrl: "/products/category/Ξηροί-Καρποί",
+            navigateUrl: "/προϊόντα/ξηροί-καρποί",
           },
           {
             id: "nuts-3",
             title: "Mix Ξηρών καρπών",
-            navigateUrl: "/products/category/Ξηροί-Καρποί",
+            navigateUrl: "/προϊόντα/ξηροί-καρποί",
           },
         ],
       },
@@ -67,17 +67,17 @@ export const headerButtons: NavButton[] = [
           {
             id: "fruits-1",
             title: "Αποξηραμένα Φρούτα Χωρίς Ζάχαρη",
-            navigateUrl: "/products/category/Αποξηραμένοι-Ξηροί-Καρποί",
+            navigateUrl: "/προϊόντα/αποξηραμένοι-ξηροί-καρποί",
           },
           {
             id: "fruits-2",
             title: "Αποξηραμένα Φρούτα Με Ζάχαρη",
-            navigateUrl: "/products/category/Αποξηραμένοι-Ξηροί-Καρποί",
+            navigateUrl: "/προϊόντα/αποξηραμένοι-ξηροί-καρποί",
           },
           {
             id: "fruits-3",
             title: "Ωσμωτικά Φρούτα Χωρίς Ζάχαρη",
-            navigateUrl: "/products/category/Αποξηραμένοι-Ξηροί-Καρποί",
+            navigateUrl: "/προϊόντα/αποξηραμένοι-ξηροί-καρποί",
           },
         ],
       },
@@ -88,12 +88,12 @@ export const headerButtons: NavButton[] = [
           {
             id: "chocolates-candy-1",
             title: "Χεριοποίητες Σοκολάτες",
-            navigateUrl: "/products/category/Σοκολάτες-Ζαχαρώδη",
+            navigateUrl: "/προϊόντα/σοκολάτες-ζαχαρώδη",
           },
           {
             id: "chocolates-candy-2",
             title: "Special Choco",
-            navigateUrl: "/products/category/Σοκολάτες-Ζαχαρώδη",
+            navigateUrl: "/προϊόντα/σοκολάτες-ζαχαρώδη",
           },
         ],
       },
@@ -104,12 +104,12 @@ export const headerButtons: NavButton[] = [
           {
             id: "drinks-1",
             title: "Καφές",
-            navigateUrl: "/products/category/Ροφήματα",
+            navigateUrl: "/προϊόντα/ροφήματα",
           },
           {
             id: "drinks-2",
             title: "Ποτά",
-            navigateUrl: "/products/category/Ροφήματα",
+            navigateUrl: "/προϊόντα/ροφήματα",
           },
         ],
       },
@@ -120,59 +120,7 @@ export const headerButtons: NavButton[] = [
           {
             id: "biological-1",
             title: "Δημητριακά - Νιφάδες",
-            navigateUrl: "/products/SubCategory",
-          },
-          {
-            id: "biological-2",
-            title: "Σπόροι - Ίνες",
-            navigateUrl: "/products/SubCategory",
-          },
-
-          {
-            id: "biological-3",
-            title: "Ζάχαρη - Γλυκαντικά",
-            navigateUrl: "/products/SubCategory",
-          },
-          {
-            id: "biological-4",
-            title: "Superfoods - Πρωτεϊνες - Διάφορα Συμπληρώματα",
-            navigateUrl: "/products/SubCategory",
-          },
-          {
-            id: "biological-5",
-            title: "Χυμοί",
-            navigateUrl: "/products/SubCategory",
-          },
-        ],
-      },
-      {
-        id: "special-0",
-        title: " ",
-        children: [
-          {
-            id: "special-1",
-            title: "Δημητριακά - Μπάρες",
-            navigateUrl: "/products/SubCategory",
-          },
-          {
-            id: "special-2",
-            title: "Superfoods",
-            navigateUrl: "/products/SubCategory",
-          },
-          {
-            id: "special-3",
-            title: "Αλείμματα - Μέλι",
-            navigateUrl: "/products/SubCategory",
-          },
-          {
-            id: "special-4",
-            title: "Μπαχαρικά - Βότανα - 'Οσπρια",
-            navigateUrl: "/products/SubCategory",
-          },
-          {
-            id: "special-5",
-            title: "Συνθέσεις Δώρων - Καλάθια",
-            navigateUrl: "/products/SubCategory",
+            navigateUrl: "/προϊόντα/βιολογικά",
           },
         ],
       },
@@ -181,11 +129,11 @@ export const headerButtons: NavButton[] = [
   {
     id: "stores",
     title: "Καταστήματα",
-    navigateUrl: "/stores",
+    navigateUrl: "/καταστήματα",
   },
   {
     id: "contact",
     title: "Επικοινωνία",
-    navigateUrl: "/contact",
+    navigateUrl: "/επικοινωνία",
   },
 ];

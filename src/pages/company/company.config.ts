@@ -4,61 +4,61 @@ export const companyNavigateButtons: NavButton[] = [
   {
     id: "nuts",
     title: "Ξηροί Καρποί",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
   {
     id: "fruits",
     title: "Αποξηραμένα Φρούτα",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
   {
     id: "flakes",
     title: "Δημητριακά - Μπάρες",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
   {
     id: "superfoods",
     title: " Superfoods",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
   {
     id: "ChocolateAndCandy",
     title: "Σοκολάτες - Ζαχαρώδη",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
   {
     id: "honey",
     title: "Αλείαματα - Μέλι",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
   {
     id: "drinks",
     title: "Ροφήματα",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
   {
     id: "herbs",
     title: "Μπαχαρικά - Βότανα - Όσπρια",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
   {
     id: "biological",
     title: "Βιολογικά",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
   {
     id: "Συνθέσεις Δώρων - Καλάθια ",
     title: "GiftsAndMore",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
   {
     id: "trends",
     title: "Εποχιακά",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
   {
     id: "Mix",
     title: "Φτιάξε το δικό σου Mix",
-    navigateUrl: "/products",
+    navigateUrl: "/προϊόντα",
   },
 ];

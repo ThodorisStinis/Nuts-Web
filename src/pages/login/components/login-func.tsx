@@ -15,7 +15,10 @@ function Login() {
           </button>
           <button
             className="created-button"
-            onClick={() => setUserChoice("login")}
+            onClick={() => {
+              setUserChoice("login");
+              alert(" ~~~~~~> You have successfully logged in! <~~~~~~ ");
+            }}
           >
             Sign Up →
           </button>

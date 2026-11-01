@@ -18,7 +18,10 @@ function AccountRecovery() {
         <button
           type="submit"
           className="button-verify"
-          onClick={() => setUserChoice("recovery")}
+          onClick={() => {
+            setUserChoice("recovery");
+            alert(" ~~~~~~> The password has been restored! <~~~~~~~ ");
+          }}
         >
           Sent
         </button>

@@ -11,12 +11,20 @@ export type AuthContextType = {
   setCategoryChoice: Dispatch<SetStateAction<string>>;
   headerChoice: string;
   setHeaderChoice: Dispatch<SetStateAction<string>>;
+  quantityPrice: Record<string, number>;
+  setQuantityPrice: Dispatch<SetStateAction<Record<string, number>>>;
+  quantity: number;
+  setQuantity: Dispatch<SetStateAction<number>>;
 };
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [userChoice, setUserChoice] = useState<UserChoice>("login");
   const [categoryChoice, setCategoryChoice] = useState<string>("");
   const [headerChoice, setHeaderChoice] = useState<string>("");
+  const [quantityPrice, setQuantityPrice] = useState<Record<string, number>>(
+    {},
+  );
+  const [quantity, setQuantity] = useState(1);
 
   return (
     <AuthContext.Provider
@@ -27,6 +35,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setCategoryChoice,
         headerChoice,
         setHeaderChoice,
+        quantityPrice,
+        setQuantityPrice,
+        quantity,
+        setQuantity,
       }}
     >
       {children}

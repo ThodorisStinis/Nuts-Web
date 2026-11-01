@@ -6,7 +6,11 @@ function Footer() {
     <nav className="footer-nav-container">
       <ul className="footer-menu-list">
         {footerMenuButtons.map((btn) => (
-          <Link key={btn.id} to={btn.navigateUrl || ""}>
+          <Link
+            key={btn.id}
+            to={btn.navigateUrl || ""}
+            onClick={() => window.scrollTo(0, 0)}
+          >
             {btn.title}
           </Link>
         ))}
@@ -14,7 +18,11 @@ function Footer() {
 
       <ul className="footer-info-list">
         {footerInfoButtons.map((btn) => (
-          <Link key={btn.id} to={btn.navigateUrl || ""}>
+          <Link
+            key={btn.id}
+            to={btn.navigateUrl || ""}
+            onClick={() => window.scrollTo(0, 0)}
+          >
             {btn.title}
           </Link>
         ))}

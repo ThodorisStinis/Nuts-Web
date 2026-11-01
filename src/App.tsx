@@ -14,7 +14,13 @@ import NutsCategory from "./pages/products/components/categories/nuts.tsx";
 import DryFruitsCategory from "./pages/products/components/categories/dry-fruits-category.tsx";
 import ChocolatesCandiesCategory from "./pages/products/components/categories/chocolates-candies-category.tsx";
 import DrinksCategory from "./pages/products/components/categories/drinks.tsx";
-// import CategoryProducts from "./pages/products/components/initial-product-category/initial-product-category.tsx";
+import BiologicalCategory from "./pages/products/components/categories/biological.tsx";
+import PrivacyPage from "./pages/privacy/privacy.tsx";
+import DeliveryMethodsPage from "./pages/delivery-methods/delivery-methods.tsx";
+import PaymentMethodsPage from "./pages/payment-methods/payment-methods.tsx";
+import TermsAndConditionsPage from "./pages/terms-conditions/terms-conditions.tsx";
+import CommonQuestionsPage from "./pages/common-questions/common-questions.tsx";
+import NotReadyYet from "./pages/NOT-READY-YET/test.tsx";
 import "./pages/company/company.css";
 import "./pages/contact/contact.css";
 import "./pages/home/home.css";
@@ -23,41 +29,48 @@ import "./pages/stores/stores.css";
 import "./pages/login/login.css";
 import "./pages/cart/cart.css";
 import "./pages/search/search.css";
-import "./pages/products/components/initial-product-category/initial-product-category.css";
 import "./pages/products/components/categories/general.css";
-import { AuthProvider } from "./shared/auth-type/authProvider.tsx";
 import "./shared/components/styles/showProdcutList.css";
+import "./pages/privacy/privacy.css";
+import "./pages/delivery-methods/delivery-methods.css";
+import "./pages/payment-methods/payment-methods.css";
+import "./pages/terms-conditions/terms-conditions.css";
+import "./pages/common-questions/common-questions.css";
+import { AuthProvider } from "./shared/auth-type/authProvider.tsx";
+import NewTab from "./pages/NEW-TAB/new-tab.tsx";
 
 function App() {
   return (
     <>
       <AuthProvider>
         <Routes>
-          <Route path="/company" element={<CompanyPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/" element={<HomePage />} />
-          <Route path="/stores" element={<StorePage />} />
-          <Route path="/products" element={<ProductPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/cart" element={<CartPage />} />
-          <Route path="/search" element={<SearchPage />} />
-          {/* <Route path="/products/category" element={<CategoryProducts />} /> */}
+          <Route path="/εταιρεία" element={<CompanyPage />} />
+          <Route path="/επικοινωνία" element={<ContactPage />} />
+          <Route path="/αρχική" element={<HomePage />} />
+          <Route path="/καταστήματα" element={<StorePage />} />
+          <Route path="/προϊόντα" element={<ProductPage />} />
+          <Route path="/λογαριασμός" element={<LoginPage />} />
+          <Route path="/καλάθι" element={<CartPage />} />
+          <Route path="/αναζήτηση" element={<SearchPage />} />
+          <Route path="/προϊόντα/ξηροί-καρποί" element={<NutsCategory />} />
+
           <Route
-            path="/products/category/Ξηροί-Καρποί"
-            element={<NutsCategory />}
-          />
-          <Route
-            path="/products/category/Αποξηραμένοι-Ξηροί-Καρποί"
+            path="/προϊόντα/αποξηραμένοι-ξηροί-καρποί"
             element={<DryFruitsCategory />}
           />
           <Route
-            path="/products/category/Σοκολάτες-Ζαχαρώδη"
+            path="/προϊόντα/σοκολάτες-ζαχαρώδη"
             element={<ChocolatesCandiesCategory />}
           />
-          <Route
-            path="/products/category/Ροφήματα"
-            element={<DrinksCategory />}
-          />
+          <Route path="/προϊόντα/ροφήματα" element={<DrinksCategory />} />
+          <Route path="/προϊόντα/βιολογικά" element={<BiologicalCategory />} />
+          <Route path="/απόρρητο" element={<PrivacyPage />} />
+          <Route path="/τρόποι-αποστολής" element={<DeliveryMethodsPage />} />
+          <Route path="/τρόποι-πληρωμής" element={<PaymentMethodsPage />} />
+          <Route path="/όροι-χρήσης" element={<TermsAndConditionsPage />} />
+          <Route path="/συχνές-ερωτήσεις" element={<CommonQuestionsPage />} />
+          <Route path="not-ready-yet" element={<NotReadyYet />} />
+          <Route path="/newtab" element={<NewTab />} />
         </Routes>
       </AuthProvider>
     </>
