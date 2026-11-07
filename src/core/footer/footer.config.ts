@@ -1,25 +1,29 @@
 import type { NavButton } from "../../shared/nav-buttons.model";
 
 export const footerMenuButtons: NavButton[] = [
-  { id: "home", title: "Αρχική", navigateUrl: "/αρχική" },
-  { id: "company", title: "Εταιρεία", navigateUrl: "/εταιρεία" },
-  { id: "products", title: "Προϊόντα", navigateUrl: "/προϊόντα" },
-  { id: "stores", title: "Καταστήματα", navigateUrl: "/καταστήματα" },
-  { id: "contact", title: "Επικοινωνία", navigateUrl: "/επικοινωνία" },
+  { id: "home", title: "Αρχική", navigateUrl: "/home" },
+  { id: "company", title: "Εταιρεία", navigateUrl: "/company" },
+  { id: "products", title: "Προϊόντα", navigateUrl: "/products" },
+  { id: "stores", title: "Καταστήματα", navigateUrl: "/stores" },
+  { id: "contact", title: "Επικοινωνία", navigateUrl: "/contact" },
 ];
 
 export const footerInfoButtons: NavButton[] = [
   {
     id: "common-questions",
     title: "Συχνές Ερωτήσεις",
-    navigateUrl: "/συχνές-ερωτήσεις",
+    navigateUrl: "/questions",
   },
-  { id: "terms", title: "Όροι Χρήσης", navigateUrl: "/όροι-χρήσης" },
-  { id: "payments", title: "Τρόποι Πληρωμής", navigateUrl: "/τρόποι-πληρωμής" },
+  { id: "terms", title: "Όροι Χρήσης", navigateUrl: "/terms" },
+  {
+    id: "payments",
+    title: "Τρόποι Πληρωμής",
+    navigateUrl: "/payment-methodes",
+  },
   {
     id: "about-delivery",
     title: "Τρόποι Αποστολής",
-    navigateUrl: "/τρόποι-αποστολής",
+    navigateUrl: "/Shipping",
   },
-  { id: "privacy", title: "Απόρρητο", navigateUrl: "/απόρρητο" },
+  { id: "privacy", title: "Απόρρητο", navigateUrl: "/privacy" },
 ];

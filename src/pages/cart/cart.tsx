@@ -18,7 +18,7 @@ function CartPage() {
         </div>
 
         <div className="user-cart-container">
-          Edw tha fenonte ta proionta poy exei balei o pelatis
+          <div>empty cart....</div>
         </div>
 
         <div className="bottom-label-container">

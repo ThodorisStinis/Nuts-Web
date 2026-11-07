@@ -7,23 +7,22 @@
 .main-company-container {
   display: flex;
   justify-content: center;
-
   margin: 20px 0 20px 0;
 }
 
 .photo-content-container {
-  max-width: 890px;
+  max-width: 750px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .storePhoto {
-  width: 890px;
+  width: 800px;
+  height: 630px;
 }
 
 .company-products-container {
   align-self: flex-start;
-  padding-left: 20px;
-}
-
-.top-left-label-container {
-  margin-bottom: 0;
+  padding-left: 90px;
 }

@@ -31,8 +31,8 @@ function Footer() {
       <div className="footer-contact-container">
         <p>۩ Ανδρέα Παπανδρέου 62, 56334</p>
         <p>☏ +30 2310 766269</p>
-        <p>✉️ magazi@gmail.com</p>
-        <p>🛜 www.nutsGR.gr</p>
+        <p>✉️ nikopolidouNuts@gmail.com</p>
+        <p>🛜 www.nikopolidouNuts.gr</p>
         <p>⏲ Δευτ. - Παρ.: 09.00-21.00</p>
         <p>⏲ Σαβ. - Κυρ.: Κλειστά</p>
       </div>

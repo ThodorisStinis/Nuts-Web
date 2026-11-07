@@ -1,30 +1,18 @@
-import { type ProductObjects } from "../../../../shared/auth-type/core-types";
-import type { Dispatch, SetStateAction } from "react";
-import useAuth from "../../../../shared/auth-type/useAuth";
-
-export function ShowCurrentChoiceInformation(
-  setChoosenCategory: Dispatch<SetStateAction<ProductObjects[]>>,
-  ...products: ProductObjects[]
-) {
-  setChoosenCategory([...products]);
-}
-
-export function AddQuantity() {
-  const { setQuantity } = useAuth();
-
-  setQuantity((prev) => prev + 1);
-}
-
-export function DecreaseQuantity() {
-  const { quantity, setQuantity } = useAuth();
-
-  if (quantity >= 2) {
-    setQuantity((prev) => prev - 1);
-  }
-}
+import { type Dispatch, type SetStateAction, useState } from "react";
+import { biologicalCategory } from "./PRODUCTS";
 
 export function CartButtonsManager() {
-  const { quantity } = useAuth();
+  const [quantity, setQuantity] = useState<number>(1);
+
+  function DecreaseQuantity() {
+    if (quantity >= 2) {
+      setQuantity((prev) => prev - 1);
+    }
+  }
+
+  function AddQuantity() {
+    setQuantity((prev) => prev + 1);
+  }
 
   return (
     <div className="manage-product-buttons">
@@ -57,9 +45,36 @@ export function CalculatePrice(
 }
 
 export function ShowPriceByChoice() {
+  function ToLower() {
+    const pricesToLower: number[] = [];
+    biologicalCategory.map((product) => {
+      pricesToLower.push(product.price);
+    });
+    pricesToLower.sort((a, b) => b - a);
+    console.log("Μεγαλο -> Μικρο", pricesToLower);
+  }
+
+  function ToHigher() {
+    const pricesToHigher: number[] = [];
+
+    biologicalCategory.map((product) => {
+      pricesToHigher.push(product.price);
+    });
+    pricesToHigher.sort((a, b) => a - b);
+
+    console.log("Μικρο -> Μεγαλο", pricesToHigher);
+  }
   return (
     <div className="sort-by-container">
-      <select>
+      <select
+        onChange={(e) => {
+          if (e.target.value === "high") {
+            ToHigher();
+          } else if (e.target.value === "low") {
+            ToLower();
+          }
+        }}
+      >
         <option value="high">Τιμή: Χαμηλή</option>
         <option value="low">Τιμή: Υψηλή</option>
         <option value="old">Απο: Παλαιότερα</option>

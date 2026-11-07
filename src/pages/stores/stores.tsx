@@ -1,5 +1,5 @@
 import Header from "../../core/header/header";
-import shopPhoto from "../../shared/photos/shops/shops.png";
+import shopPhoto from "../../shared/photos/shops/nikopolidou_store_01.png";
 import { Link } from "react-router-dom";
 import Footer from "../../core/footer/footer";
 import { useState } from "react";
@@ -44,7 +44,7 @@ function StorePage() {
             </div>
             <div>
               <span className="email-span">Email: </span>
-              <span>magazi@gmail.com</span>
+              <span>nikopolidouNuts@gmail.com</span>
             </div>
             <div>
               <span className="workTime-span">Ώρες λειτουργίας: </span>

@@ -2,6 +2,7 @@ import privacyPhoto from "../../shared/photos/privacy/privacy.jpg";
 import Header from "../../core/header/header";
 import Footer from "../../core/footer/footer";
 import ShowProductList from "../../shared/components/product-list/showProductList";
+
 function PrivacyPage() {
   return (
     <>

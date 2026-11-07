@@ -4,17 +4,17 @@ export const rightHeaderButtons: NavButton[] = [
   {
     id: "search",
     title: "🔍",
-    navigateUrl: "/αναζήτηση",
+    navigateUrl: "/search",
   },
   {
     id: "basket",
     title: "🛒",
-    navigateUrl: "/καλάθι",
+    navigateUrl: "/cart",
   },
   {
     id: "login",
     title: "🔐",
-    navigateUrl: "/λογαριασμός",
+    navigateUrl: "/account",
   },
 ];
 
@@ -22,17 +22,17 @@ export const headerButtons: NavButton[] = [
   {
     id: "home",
     title: "Αρχική",
-    navigateUrl: "/αρχική",
+    navigateUrl: "/home",
   },
   {
     id: "company",
     title: "Εταιρεία",
-    navigateUrl: "/εταιρεία",
+    navigateUrl: "/company",
   },
   {
     id: "products",
     title: "Προϊόντα",
-    navigateUrl: "/προϊόντα",
+    navigateUrl: "/products",
     children: [
       {
         id: "nuts",
@@ -41,86 +41,86 @@ export const headerButtons: NavButton[] = [
           {
             id: "nuts-0",
             title: "Ωμοί ξηροί καρποί",
-            navigateUrl: "/προϊόντα/ξηροί-καρποί?category=1",
+            navigateUrl: "/products/nuts?category=raw-nuts",
           },
           {
             id: "nuts-1",
             title: "Ψημένοι Ξηροί Καρποί",
-            navigateUrl: "/προϊόντα/ξηροί-καρποί",
+            navigateUrl: "/products/nuts?category=roasted-nuts",
           },
           {
             id: "nuts-2",
             title: "Ξηροί Καρποί Καραμελωμένοι",
-            navigateUrl: "/προϊόντα/ξηροί-καρποί",
+            navigateUrl: "/products/nuts?category=caramelized-nuts",
           },
           {
             id: "nuts-3",
             title: "Mix Ξηρών καρπών",
-            navigateUrl: "/προϊόντα/ξηροί-καρποί",
+            navigateUrl: "/products/nuts?category=mix-nuts",
           },
         ],
       },
       {
-        id: "fruits-0",
+        id: "fruits",
         title: "ΑΠΟΞΗΡΑΜΕΝΑ ΦΡΟΥΤΑ",
         children: [
           {
-            id: "fruits-1",
+            id: "fruits-0",
             title: "Αποξηραμένα Φρούτα Χωρίς Ζάχαρη",
-            navigateUrl: "/προϊόντα/αποξηραμένοι-ξηροί-καρποί",
+            navigateUrl: "/products/dry-fruits?category=fruits-without-sugar",
+          },
+          {
+            id: "fruits-1",
+            title: "Αποξηραμένα Φρούτα Με Ζάχαρη",
+            navigateUrl: "/products/dry-fruits?category=fruits",
           },
           {
             id: "fruits-2",
-            title: "Αποξηραμένα Φρούτα Με Ζάχαρη",
-            navigateUrl: "/προϊόντα/αποξηραμένοι-ξηροί-καρποί",
-          },
-          {
-            id: "fruits-3",
             title: "Ωσμωτικά Φρούτα Χωρίς Ζάχαρη",
-            navigateUrl: "/προϊόντα/αποξηραμένοι-ξηροί-καρποί",
+            navigateUrl: "/products/dry-fruits?category=osmotically-fruits",
           },
         ],
       },
       {
-        id: "chocolates-candy-0",
+        id: "chocolates-candy",
         title: "ΣΟΚΟΛΑΤΕΣ - ΖΑΧΑΡΩΔΗ",
         children: [
           {
-            id: "chocolates-candy-1",
+            id: "chocolates-candy-0",
             title: "Χεριοποίητες Σοκολάτες",
-            navigateUrl: "/προϊόντα/σοκολάτες-ζαχαρώδη",
+            navigateUrl: "/products/chocolates?category=hand-made-chocolates",
           },
           {
-            id: "chocolates-candy-2",
+            id: "chocolates-candy-1",
             title: "Special Choco",
-            navigateUrl: "/προϊόντα/σοκολάτες-ζαχαρώδη",
+            navigateUrl: "/products/chocolates?category=special-choco",
           },
         ],
       },
       {
-        id: "drinks-0",
+        id: "drinks",
         title: "ΡΟΦΗΜΑΤΑ",
         children: [
           {
-            id: "drinks-1",
+            id: "drinks-0",
             title: "Καφές",
-            navigateUrl: "/προϊόντα/ροφήματα",
+            navigateUrl: "/products/drinks?category=coffee",
           },
           {
-            id: "drinks-2",
-            title: "Ποτά",
-            navigateUrl: "/προϊόντα/ροφήματα",
+            id: "drinks-1",
+            title: "Κρασιά",
+            navigateUrl: "/products/drinks?category=wines",
           },
         ],
       },
       {
-        id: "biological-0",
+        id: "biological",
         title: "ΒΙΟΛΟΓΙΚΑ",
         children: [
           {
-            id: "biological-1",
+            id: "biological-0",
             title: "Δημητριακά - Νιφάδες",
-            navigateUrl: "/προϊόντα/βιολογικά",
+            navigateUrl: "/products/biological?category=flakes",
           },
         ],
       },
@@ -129,11 +129,11 @@ export const headerButtons: NavButton[] = [
   {
     id: "stores",
     title: "Καταστήματα",
-    navigateUrl: "/καταστήματα",
+    navigateUrl: "/stores",
   },
   {
     id: "contact",
     title: "Επικοινωνία",
-    navigateUrl: "/επικοινωνία",
+    navigateUrl: "/contact",
   },
 ];

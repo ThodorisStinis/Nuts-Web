@@ -34,8 +34,8 @@ function CommonQuestionsPage() {
     δηλώσατε στα στοιχεία αποστολής προϊόντων:
     Τράπεζα Πειραιώς
     Αριθμός Λογαριασμού: 5218111846867 
-    IBAN: GR7801722180005218111846867
-    Δικαιούχος: Ξανθόπουλος Δημήτριος`;
+    IBAN: ******************
+    Δικαιούχος: ******************`;
 
     if (state) {
       setShowMethodePaymentProcess(content);
@@ -47,7 +47,7 @@ function CommonQuestionsPage() {
   }
 
   function AboutPhoneOrders() {
-    const content = `Μπορείτε να κάνετε τηλεφωνική παραγγελία καλώντας στo τηλέφωνo (+30) 231 4014287`;
+    const content = `Μπορείτε να κάνετε τηλεφωνική παραγγελία καλώντας στo τηλέφωνo (+30) 2310 766 269`;
 
     if (state) {
       setShowPhoneOrderProcess(content);

@@ -1,33 +1,30 @@
-import karioka from "../../../../shared/photos/chocolates-candies/handMake-choco/karioka.jpg";
-import martsipanOrange from "../../../../shared/photos/chocolates-candies/handMake-choco/martsipan-portokali.jpg";
-import monako from "../../../../shared/photos/chocolates-candies/handMake-choco/monako.jpg";
-import mpola from "../../../../shared/photos/chocolates-candies/handMake-choco/mpola.jpg";
-import potonta from "../../../../shared/photos/chocolates-candies/handMake-choco/potonta.jpg";
-import almondCinnamon from "../../../../shared/photos/chocolates-candies/special-choco/amigdalo-kanela.jpg";
-import cranberryWhiteChoco from "../../../../shared/photos/chocolates-candies/special-choco/cranberry-leuki.jpg";
-import strawberryWhiteChoco from "../../../../shared/photos/chocolates-candies/special-choco/fraoula-leuki.jpg";
-import nutsPekan from "../../../../shared/photos/chocolates-candies/special-choco/karidi-pekan.jpg";
 import Footer from "../../../../core/footer/footer";
 import Header from "../../../../core/header/header";
-import { useState } from "react";
 import type {
   CurrentChoiceProps,
   ProductObjects,
 } from "../../../../shared/auth-type/core-types.tsx";
 import useAuth from "../../../../shared/auth-type/useAuth.tsx";
-import {
-  ShowCurrentChoiceInformation,
-  CartButtonsManager,
-  CalculatePrice,
-} from "./general.tsx";
+import { CartButtonsManager, CalculatePrice } from "./general.tsx";
 import { ShowPriceByChoice } from "./general.tsx";
+import { useSearchParams } from "react-router-dom";
+import { chocolateCategory, specialChocoCategory } from "./PRODUCTS.tsx";
 
-function ChocolatesCandiesCategory({
+function ChocoCandyCategory({
   head1 = "Χεριοποίητες Σοκολάτες",
   head2 = "Special Choco",
 }: CurrentChoiceProps) {
   const { quantityPrice, setQuantityPrice } = useAuth();
-  const [choosenCategory, setChoosenCategory] = useState<ProductObjects[]>([]);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const category = searchParams.get("category") ?? "hand-made-chocolates";
+
+  let choosenCategory: ProductObjects[] = [];
+
+  if (category === "hand-made-chocolates") {
+    choosenCategory = chocolateCategory;
+  } else if (category === "special-choco") {
+    choosenCategory = specialChocoCategory;
+  }
 
   function chocolatesAndCandies() {
     return (
@@ -36,34 +33,7 @@ function ChocolatesCandiesCategory({
           <button
             className="head-buttons"
             onClick={() =>
-              ShowCurrentChoiceInformation(
-                setChoosenCategory,
-                {
-                  image: karioka,
-                  name: "Καριοκάκι",
-                  price: 10,
-                },
-                {
-                  image: martsipanOrange,
-                  name: "Μαρτσιπάν Πορτοκάλι",
-                  price: 13,
-                },
-                {
-                  image: monako,
-                  name: "Monako",
-                  price: 11,
-                },
-                {
-                  image: mpola,
-                  name: "Μπόλα",
-                  price: 16,
-                },
-                {
-                  image: potonta,
-                  name: "Potonta",
-                  price: 20,
-                },
-              )
+              setSearchParams({ category: "hand-made-chocolates" })
             }
           >
             {head1}
@@ -72,31 +42,7 @@ function ChocolatesCandiesCategory({
         {head2 !== "" && (
           <button
             className="head-buttons"
-            onClick={() =>
-              ShowCurrentChoiceInformation(
-                setChoosenCategory,
-                {
-                  image: almondCinnamon,
-                  name: "Αμύγδαλο με Κανέλα & Σοκολάτα",
-                  price: 17,
-                },
-                {
-                  image: cranberryWhiteChoco,
-                  name: "Creanberries με Γιαούρτι & Λευκή Σοκολάτα",
-                  price: 12,
-                },
-                {
-                  image: strawberryWhiteChoco,
-                  name: "Φράουλα με Γιαούρτι & Λευκή Σοκολάτα",
-                  price: 14,
-                },
-                {
-                  image: nutsPekan,
-                  name: "Καρύδια Πεκάν με Κακάο & Σοκολάτα Υγείας",
-                  price: 10,
-                },
-              )
-            }
+            onClick={() => setSearchParams({ category: "special-choco" })}
           >
             {head2}
           </button>
@@ -148,4 +94,4 @@ function ChocolatesCandiesCategory({
   );
 }
 
-export default ChocolatesCandiesCategory;
+export default ChocoCandyCategory;

@@ -133,3 +133,7 @@
 button.head-buttons:focus {
   background-color: var(--color-gold);
 }
+
+a.head-buttons:focus {
+  background-color: var(--color-gold);
+}

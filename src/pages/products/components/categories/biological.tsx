@@ -1,28 +1,25 @@
-import cornFlakes from "../../../../shared/photos/flakes/corn-flakes.jpg";
-import honeyRings from "../../../../shared/photos/flakes/daxtilidia-meliou.jpg";
-import buckwheat from "../../../../shared/photos/flakes/fagopiros.jpg";
-import corn from "../../../../shared/photos/flakes/kalampoki.jpg";
-import oats from "../../../../shared/photos/flakes/nifades-brwmis.jpg";
-import ryeFlakes from "../../../../shared/photos/flakes/nifades-sikalis.jpg";
-import oatFlakes from "../../../../shared/photos/flakes/pitouro-brwmis.jpg";
 import Footer from "../../../../core/footer/footer";
 import Header from "../../../../core/header/header";
-import { useState } from "react";
 import type {
   CurrentChoiceProps,
   ProductObjects,
 } from "../../../../shared/auth-type/core-types.tsx";
 import useAuth from "../../../../shared/auth-type/useAuth.tsx";
-import {
-  ShowCurrentChoiceInformation,
-  CartButtonsManager,
-  CalculatePrice,
-} from "./general.tsx";
+import { CartButtonsManager, CalculatePrice } from "./general.tsx";
 import { ShowPriceByChoice } from "./general.tsx";
+import { useSearchParams } from "react-router-dom";
+import { biologicalCategory } from "./PRODUCTS.tsx";
 
 function BiologicalCategory({ head1 = "Δημητριακά" }: CurrentChoiceProps) {
   const { quantityPrice, setQuantityPrice } = useAuth();
-  const [choosenCategory, setChoosenCategory] = useState<ProductObjects[]>([]);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const category = searchParams.get("category") ?? "flakes";
+
+  let choosenCategory: ProductObjects[] = [];
+
+  if (category === "flakes") {
+    choosenCategory = biologicalCategory;
+  }
 
   function flakes() {
     return (
@@ -30,46 +27,7 @@ function BiologicalCategory({ head1 = "Δημητριακά" }: CurrentChoicePro
         {head1 !== "" && (
           <button
             className="head-buttons"
-            onClick={() =>
-              ShowCurrentChoiceInformation(
-                setChoosenCategory,
-                {
-                  image: cornFlakes,
-                  name: "Corn Flakes",
-                  price: 4,
-                },
-                {
-                  image: honeyRings,
-                  name: "Δαχτυλίδια Μελιού",
-                  price: 7,
-                },
-                {
-                  image: buckwheat,
-                  name: "Φαγόπυρος",
-                  price: 3,
-                },
-                {
-                  image: corn,
-                  name: "Καλαμπόκι Σπυρί",
-                  price: 8,
-                },
-                {
-                  image: oats,
-                  name: "Νιφάδες Βρώμης",
-                  price: 3,
-                },
-                {
-                  image: ryeFlakes,
-                  name: "Νιφάδες Σίκαλης",
-                  price: 9,
-                },
-                {
-                  image: oatFlakes,
-                  name: "Πίτουρο Βρώμης",
-                  price: 6,
-                },
-              )
-            }
+            onClick={() => setSearchParams({ category: "flakes" })}
           >
             {head1}
           </button>
@@ -81,6 +39,7 @@ function BiologicalCategory({ head1 = "Δημητριακά" }: CurrentChoicePro
   return (
     <>
       <Header sectionName="Δημητριακά" />
+
       <div className="header-choices-container">{flakes()}</div>
       {<ShowPriceByChoice />}
       <div className="sub-category-products-container">

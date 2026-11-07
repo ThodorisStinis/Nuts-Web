@@ -12,7 +12,7 @@ import CartPage from "./pages/cart/cart.tsx";
 import SearchPage from "./pages/search/search.tsx";
 import NutsCategory from "./pages/products/components/categories/nuts.tsx";
 import DryFruitsCategory from "./pages/products/components/categories/dry-fruits-category.tsx";
-import ChocolatesCandiesCategory from "./pages/products/components/categories/chocolates-candies-category.tsx";
+import ChocoCandyCategory from "./pages/products/components/categories/chocolates-candies-category.tsx";
 import DrinksCategory from "./pages/products/components/categories/drinks.tsx";
 import BiologicalCategory from "./pages/products/components/categories/biological.tsx";
 import PrivacyPage from "./pages/privacy/privacy.tsx";
@@ -20,7 +20,6 @@ import DeliveryMethodsPage from "./pages/delivery-methods/delivery-methods.tsx";
 import PaymentMethodsPage from "./pages/payment-methods/payment-methods.tsx";
 import TermsAndConditionsPage from "./pages/terms-conditions/terms-conditions.tsx";
 import CommonQuestionsPage from "./pages/common-questions/common-questions.tsx";
-import NotReadyYet from "./pages/NOT-READY-YET/test.tsx";
 import "./pages/company/company.css";
 import "./pages/contact/contact.css";
 import "./pages/home/home.css";
@@ -37,40 +36,30 @@ import "./pages/payment-methods/payment-methods.css";
 import "./pages/terms-conditions/terms-conditions.css";
 import "./pages/common-questions/common-questions.css";
 import { AuthProvider } from "./shared/auth-type/authProvider.tsx";
-import NewTab from "./pages/NEW-TAB/new-tab.tsx";
 
 function App() {
   return (
     <>
       <AuthProvider>
         <Routes>
-          <Route path="/εταιρεία" element={<CompanyPage />} />
-          <Route path="/επικοινωνία" element={<ContactPage />} />
-          <Route path="/αρχική" element={<HomePage />} />
-          <Route path="/καταστήματα" element={<StorePage />} />
-          <Route path="/προϊόντα" element={<ProductPage />} />
-          <Route path="/λογαριασμός" element={<LoginPage />} />
-          <Route path="/καλάθι" element={<CartPage />} />
-          <Route path="/αναζήτηση" element={<SearchPage />} />
-          <Route path="/προϊόντα/ξηροί-καρποί" element={<NutsCategory />} />
-
-          <Route
-            path="/προϊόντα/αποξηραμένοι-ξηροί-καρποί"
-            element={<DryFruitsCategory />}
-          />
-          <Route
-            path="/προϊόντα/σοκολάτες-ζαχαρώδη"
-            element={<ChocolatesCandiesCategory />}
-          />
-          <Route path="/προϊόντα/ροφήματα" element={<DrinksCategory />} />
-          <Route path="/προϊόντα/βιολογικά" element={<BiologicalCategory />} />
-          <Route path="/απόρρητο" element={<PrivacyPage />} />
-          <Route path="/τρόποι-αποστολής" element={<DeliveryMethodsPage />} />
-          <Route path="/τρόποι-πληρωμής" element={<PaymentMethodsPage />} />
-          <Route path="/όροι-χρήσης" element={<TermsAndConditionsPage />} />
-          <Route path="/συχνές-ερωτήσεις" element={<CommonQuestionsPage />} />
-          <Route path="not-ready-yet" element={<NotReadyYet />} />
-          <Route path="/newtab" element={<NewTab />} />
+          <Route path="/company" element={<CompanyPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/home" element={<HomePage />} />
+          <Route path="/stores" element={<StorePage />} />
+          <Route path="/products" element={<ProductPage />} />
+          <Route path="/account" element={<LoginPage />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route path="/products/nuts" element={<NutsCategory />} />
+          <Route path="/products/dry-fruits" element={<DryFruitsCategory />} />
+          <Route path="/products/chocolates" element={<ChocoCandyCategory />} />
+          <Route path="/products/drinks" element={<DrinksCategory />} />
+          <Route path="/products/biological" element={<BiologicalCategory />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/shipping" element={<DeliveryMethodsPage />} />
+          <Route path="/payment-methodes" element={<PaymentMethodsPage />} />
+          <Route path="/terms" element={<TermsAndConditionsPage />} />
+          <Route path="/questions" element={<CommonQuestionsPage />} />
         </Routes>
       </AuthProvider>
     </>
