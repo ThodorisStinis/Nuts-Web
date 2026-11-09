@@ -7,7 +7,7 @@ import type {
 import useAuth from "../../../../shared/auth-type/useAuth.tsx";
 import { CartButtonsManager, CalculatePrice } from "./general.tsx";
 import { ShowPriceByChoice } from "./general.tsx";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import { chocolateCategory, specialChocoCategory } from "./PRODUCTS.tsx";
 
 function ChocoCandyCategory({
@@ -15,7 +15,7 @@ function ChocoCandyCategory({
   head2 = "Special Choco",
 }: CurrentChoiceProps) {
   const { quantityPrice, setQuantityPrice } = useAuth();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const category = searchParams.get("category") ?? "hand-made-chocolates";
 
   let choosenCategory: ProductObjects[] = [];
@@ -30,22 +30,14 @@ function ChocoCandyCategory({
     return (
       <>
         {head1 !== "" && (
-          <button
-            className="head-buttons"
-            onClick={() =>
-              setSearchParams({ category: "hand-made-chocolates" })
-            }
-          >
+          <Link className="head-buttons" to="?category=hand-made-chocolates">
             {head1}
-          </button>
+          </Link>
         )}
         {head2 !== "" && (
-          <button
-            className="head-buttons"
-            onClick={() => setSearchParams({ category: "special-choco" })}
-          >
+          <Link className="head-buttons" to="?category=special-choco">
             {head2}
-          </button>
+          </Link>
         )}
       </>
     );
@@ -59,15 +51,19 @@ function ChocoCandyCategory({
       <div className="sub-category-products-container">
         {choosenCategory.map((subCategory, coordinates) => (
           <div key={coordinates} className="sub-category-container">
-            <img src={subCategory.image} alt="picture..." />
+            <Link
+              to={`/products/${encodeURIComponent(subCategory.category)}/${encodeURIComponent(subCategory.name)}`}
+            >
+              <img src={subCategory.image} alt="picture..." />
+            </Link>
             <p className="product-label">{subCategory.name}</p>
             <div className="product-starter-price-label">
               <p>Τιμή:</p>
-              <p>{subCategory.price}</p>
-              <p>€/kg</p>
+              <p>{subCategory.price.toFixed(2)} €/kg</p>
             </div>
             <p className="tag-price">
               {quantityPrice[subCategory.name] ?? subCategory.price.toFixed(2)}
+              <span> €</span>
             </p>
             <select
               className="select-measurement"

@@ -7,7 +7,7 @@ import type {
 import useAuth from "../../../../shared/auth-type/useAuth.tsx";
 import { CartButtonsManager, CalculatePrice } from "./general.tsx";
 import { ShowPriceByChoice } from "./general.tsx";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import {
   OSMFruitsCategory,
   dryFruitsCategory,
@@ -20,7 +20,7 @@ function DryFruitsCategory({
   head3 = "Ωσμωτικά Φρούτα Χωρίς Ζάχαρη",
 }: CurrentChoiceProps) {
   const { quantityPrice, setQuantityPrice } = useAuth();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const category = searchParams.get("category") ?? "fruits-without-sugar";
 
   let choosenCategory: ProductObjects[] = [];
@@ -37,30 +37,19 @@ function DryFruitsCategory({
     return (
       <>
         {head1 !== "" && (
-          <button
-            className="head-buttons"
-            onClick={() =>
-              setSearchParams({ category: "fruits-without-sugar" })
-            }
-          >
+          <Link className="head-buttons" to="?category=fruits-without-sugar">
             {head1}
-          </button>
+          </Link>
         )}
         {head2 !== "" && (
-          <button
-            className="head-buttons"
-            onClick={() => setSearchParams({ category: "fruits" })}
-          >
+          <Link className="head-buttons" to="?category=fruits">
             {head2}
-          </button>
+          </Link>
         )}
         {head3 !== "" && (
-          <button
-            className="head-buttons"
-            onClick={() => setSearchParams({ category: "osmotically-fruits" })}
-          >
+          <Link className="head-buttons" to="?category=osmoticaly-fruits">
             {head3}
-          </button>
+          </Link>
         )}
       </>
     );
@@ -74,15 +63,20 @@ function DryFruitsCategory({
       <div className="sub-category-products-container">
         {choosenCategory.map((subCategory, coordinates) => (
           <div key={coordinates} className="sub-category-container">
-            <img src={subCategory.image} alt="picture..." />
+            <Link
+              to={`/products/${encodeURIComponent(subCategory.category)}/${encodeURIComponent(subCategory.name)}`}
+            >
+              <img src={subCategory.image} alt="picture..." />
+            </Link>
             <p className="product-label">{subCategory.name}</p>
             <div className="product-starter-price-label">
               <p>Τιμή:</p>
-              <p>{subCategory.price}</p>
+              <p>{subCategory.price.toFixed(2)} €/kg</p>
               <p>€/kg</p>
             </div>
             <p className="tag-price">
-              {quantityPrice[subCategory.name] ?? subCategory.price.toFixed(2)}
+              {quantityPrice[subCategory.name] ?? subCategory.price.toFixed(2)}{" "}
+              <span> €</span>
             </p>
             <select
               className="select-measurement"

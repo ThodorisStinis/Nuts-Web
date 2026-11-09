@@ -1,0 +1,47 @@
+.main-product-container {
+  display: flex;
+  margin-left: 22px;
+}
+
+.image-container {
+  margin: 20px 0 30px 0;
+}
+.product-image {
+  width: 500px;
+  height: 500px;
+}
+
+.more-info-container {
+  margin-left: 50px;
+}
+
+.header-info {
+  font-size: 45px;
+  font-weight: bold;
+}
+
+.about-price,
+.contact-container {
+  font-size: 18px;
+}
+
+.price-kg {
+  font-size: 25px;
+}
+
+.select-measurement {
+  margin: 0 0 10px 0;
+  font-size: 22px;
+}
+
+.contact-container {
+  margin-top: 20px;
+}
+
+.contact-container p {
+  margin: 6px 0;
+}
+
+.current-price {
+  font-size: 25px;
+}

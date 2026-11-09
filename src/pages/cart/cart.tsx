@@ -2,6 +2,9 @@ import Header from "../../core/header/header";
 import Footer from "../../core/footer/footer";
 
 function CartPage() {
+  function submitOrder() {
+    alert("Your order has been placed successfully! Please check your email..");
+  }
   return (
     <>
       <Header sectionName="ΚΑΛΑΘΙ ΑΓΟΡΩΝ" />
@@ -26,7 +29,7 @@ function CartPage() {
         </div>
 
         <div className="cart-button-container line-before">
-          <button className="submit-order-button">
+          <button className="submit-order-button" onClick={submitOrder}>
             Ολοκλήρωση παραγγελίας
           </button>
         </div>

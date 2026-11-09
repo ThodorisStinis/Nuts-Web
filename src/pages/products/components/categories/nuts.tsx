@@ -10,7 +10,7 @@ import {
   CalculatePrice,
   ShowPriceByChoice,
 } from "./general.tsx";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import {
   rawNutsCategory,
   roastedNutsCategory,
@@ -25,7 +25,7 @@ function NutsCategory({
   head4 = "Μιξ Ξηρών Καρπών",
 }: CurrentChoiceProps) {
   const { quantityPrice, setQuantityPrice } = useAuth();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const category = searchParams.get("category") ?? "raw-nuts";
   let choosenCategory: ProductObjects[] = [];
 
@@ -43,47 +43,27 @@ function NutsCategory({
     return (
       <>
         {head1 !== "" && (
-          <button
-            className="head-buttons"
-            onClick={() => {
-              setSearchParams({ category: "raw-nuts" });
-            }}
-          >
+          <Link className="head-buttons" to="?category=raw-nuts">
             {head1}
-          </button>
+          </Link>
         )}
 
         {head2 !== "" && (
-          <button
-            className="head-buttons"
-            onClick={() => {
-              setSearchParams({ category: "roasted-nuts" });
-            }}
-          >
+          <Link className="head-buttons" to="?category=roasted-nuts">
             {head2}
-          </button>
+          </Link>
         )}
 
         {head3 !== "" && (
-          <button
-            className="head-buttons"
-            onClick={() => {
-              setSearchParams({ category: "caramelized-nuts" });
-            }}
-          >
+          <Link className="head-buttons" to="?category=caramelized-nuts">
             {head3}
-          </button>
+          </Link>
         )}
 
         {head4 !== "" && (
-          <button
-            className="head-buttons"
-            onClick={() => {
-              setSearchParams({ category: "mix-nuts" });
-            }}
-          >
+          <Link className="head-buttons" to="?category=mix-nuts">
             {head4}
-          </button>
+          </Link>
         )}
       </>
     );
@@ -92,26 +72,25 @@ function NutsCategory({
   return (
     <>
       <Header sectionName="Ξηροί Καρποί" />
-
       <div className="header-choices-container">{nuts()}</div>
-
       <ShowPriceByChoice />
-
       <div className="sub-category-products-container">
         {choosenCategory.map((subCategory) => (
           <div key={subCategory.name} className="sub-category-container">
-            <img src={subCategory.image} alt={subCategory.name} />
-
+            <Link
+              to={`/products/${encodeURIComponent(subCategory.category)}/${encodeURIComponent(subCategory.name)}`}
+            >
+              <img src={subCategory.image} alt={subCategory.name} />
+            </Link>
             <p className="product-label">{subCategory.name}</p>
-
             <div className="product-starter-price-label">
               <p>Τιμή:</p>
-              <p>{subCategory.price}</p>
-              <p>€/kg</p>
+              <p>{subCategory.price.toFixed(2)} €/kg</p>
             </div>
 
             <p className="tag-price">
               {quantityPrice[subCategory.name] ?? subCategory.price.toFixed(2)}
+              <span> €</span>
             </p>
 
             <select
@@ -130,7 +109,6 @@ function NutsCategory({
               <option value={500}>500 gr</option>
               <option value={1000}>1000 gr</option>
             </select>
-
             <CartButtonsManager />
           </div>
         ))}

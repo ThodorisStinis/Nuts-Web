@@ -3,14 +3,16 @@
   justify-content: center;
 }
 
-.header-choices-container button {
+.header-choices-container a {
   border: 2px solid var(--color-gold);
+  text-decoration: none;
   border-radius: 30px;
   background-color: transparent;
   padding: 14px 20px;
   margin: 10px 10px 0 0;
   font-weight: bold;
   font-size: 16px;
+  color: var(--color-black);
 }
 
 .header-choices-container button:hover {
@@ -97,8 +99,8 @@
   color: hsl(0, 0%, 100%);
 }
 .add-cart-button {
-  width: 40px;
-  height: 40px;
+  width: 47px;
+  height: 47px;
   margin-left: 5px;
 }
 

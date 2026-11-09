@@ -1,5 +1,6 @@
 import { type Dispatch, type SetStateAction, useState } from "react";
 import { biologicalCategory } from "./PRODUCTS";
+import useAuth from "../../../../shared/auth-type/useAuth";
 
 export function CartButtonsManager() {
   const [quantity, setQuantity] = useState<number>(1);
@@ -45,16 +46,22 @@ export function CalculatePrice(
 }
 
 export function ShowPriceByChoice() {
+  const { setSortBy, sortBy } = useAuth();
+
   function ToLower() {
+    const low = "low";
+    setSortBy(low);
     const pricesToLower: number[] = [];
     biologicalCategory.map((product) => {
       pricesToLower.push(product.price);
     });
     pricesToLower.sort((a, b) => b - a);
-    console.log("Μεγαλο -> Μικρο", pricesToLower);
+    console.log("Μεγαλο -> Μικρο", pricesToLower, sortBy);
   }
 
   function ToHigher() {
+    const high = "high";
+    setSortBy(high);
     const pricesToHigher: number[] = [];
 
     biologicalCategory.map((product) => {
@@ -62,7 +69,7 @@ export function ShowPriceByChoice() {
     });
     pricesToHigher.sort((a, b) => a - b);
 
-    console.log("Μικρο -> Μεγαλο", pricesToHigher);
+    console.log("Μικρο -> Μεγαλο", pricesToHigher, sortBy);
   }
   return (
     <div className="sort-by-container">

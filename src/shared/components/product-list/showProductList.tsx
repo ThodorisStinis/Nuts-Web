@@ -8,7 +8,9 @@ function ShowProductList() {
       <ul>
         {companyNavigateButtons.map((btn) => (
           <li key={btn.id} className="company-button-list">
-            <Link to={btn.navigateUrl ?? ""}>{btn.title}</Link>
+            <Link to={btn.navigateUrl ?? ""} className="category-links">
+              {btn.title}
+            </Link>
           </li>
         ))}
       </ul>

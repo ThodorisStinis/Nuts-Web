@@ -29,13 +29,15 @@ import "./pages/login/login.css";
 import "./pages/cart/cart.css";
 import "./pages/search/search.css";
 import "./pages/products/components/categories/general.css";
-import "./shared/components/styles/showProdcutList.css";
+import "./shared/components/product-list/showProdcutList.css";
 import "./pages/privacy/privacy.css";
 import "./pages/delivery-methods/delivery-methods.css";
 import "./pages/payment-methods/payment-methods.css";
 import "./pages/terms-conditions/terms-conditions.css";
 import "./pages/common-questions/common-questions.css";
+import "./pages/products/show-current-produc.css";
 import { AuthProvider } from "./shared/auth-type/authProvider.tsx";
+import ShowMoreInfoAboutProducts from "./pages/products/show-current-product.tsx";
 
 function App() {
   return (
@@ -60,6 +62,10 @@ function App() {
           <Route path="/payment-methodes" element={<PaymentMethodsPage />} />
           <Route path="/terms" element={<TermsAndConditionsPage />} />
           <Route path="/questions" element={<CommonQuestionsPage />} />
+          <Route
+            path="/products/:category/:productName"
+            element={<ShowMoreInfoAboutProducts />}
+          ></Route>
         </Routes>
       </AuthProvider>
     </>
