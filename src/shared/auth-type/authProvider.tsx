@@ -1,10 +1,8 @@
 import { useState } from "react";
 import type { Dispatch, SetStateAction, ReactNode } from "react";
 import AuthContext from "./authContext";
-import type { ProductObjects } from "./core-types";
 
 type UserChoice = "login" | "create-account" | "recovery";
-type SortChoice = "high" | "low" | "old" | "new";
 
 export type AuthContextType = {
   userChoice: UserChoice;
@@ -17,8 +15,6 @@ export type AuthContextType = {
   setQuantityPrice: Dispatch<SetStateAction<Record<string, number>>>;
   quantity: number;
   setQuantity: Dispatch<SetStateAction<number>>;
-  sortBy: SortChoice;
-  setSortBy: Dispatch<SetStateAction<SortChoice>>;
 };
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -29,7 +25,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     {},
   );
   const [quantity, setQuantity] = useState(1);
-  const [sortBy, setSortBy] = useState<SortChoice>("low");
 
   return (
     <AuthContext.Provider
@@ -44,8 +39,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setQuantityPrice,
         quantity,
         setQuantity,
-        sortBy,
-        setSortBy,
       }}
     >
       {children}

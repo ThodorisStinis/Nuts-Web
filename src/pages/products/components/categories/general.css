@@ -130,12 +130,12 @@
   font-size: 15px;
 }
 
-button.head-buttons:focus {
-  background-color: var(--color-gold);
-}
-
 a.head-buttons:focus {
   background-color: var(--color-gold);
+  color: white;
+}
+a.head-buttons:hover {
+  background-color: black;
 }
 
 .quantity-outcome-paragraph {

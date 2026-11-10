@@ -1,3 +1,7 @@
+.product-list-container-main {
+  width: 300px;
+}
+
 .company-button-list {
   padding-bottom: 10px;
   list-style-type: "˃  ";
@@ -28,4 +32,11 @@ a:hover {
 
 a.category-links {
   line-height: 35px;
+}
+
+a.category-links:hover {
+  border: 2px solid var(--color-gold);
+  padding: 6px;
+  border-radius: 20px;
+  background-color: black;
 }

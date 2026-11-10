@@ -47,7 +47,7 @@ function DryFruitsCategory({
           </Link>
         )}
         {head3 !== "" && (
-          <Link className="head-buttons" to="?category=osmoticaly-fruits">
+          <Link className="head-buttons" to="?category=osmotically-fruits">
             {head3}
           </Link>
         )}

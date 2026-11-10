@@ -5,6 +5,7 @@ import { allProducts } from "./components/categories/PRODUCTS";
 import { CartButtonsManager } from "./components/categories/general";
 import { CalculatePrice } from "./components/categories/general";
 import useAuth from "../../shared/auth-type/useAuth";
+import ShowProductList from "../../shared/components/product-list/showProductList";
 
 function ShowMoreInfoAboutProducts() {
   const { category, productName } = useParams();
@@ -65,6 +66,9 @@ function ShowMoreInfoAboutProducts() {
             <p>Τηλεφωνικές Παραγγελείες:</p>
             <p>(+30) 2310 766 269</p>
           </div>
+        </div>
+        <div className="show-product-list">
+          <ShowProductList />
         </div>
       </main>
       <Footer />

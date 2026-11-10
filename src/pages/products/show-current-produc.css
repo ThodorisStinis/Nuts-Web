@@ -13,6 +13,7 @@
 
 .more-info-container {
   margin-left: 50px;
+  flex: 1;
 }
 
 .header-info {
@@ -44,4 +45,8 @@
 
 .current-price {
   font-size: 25px;
+}
+
+.show-product-list {
+  margin-right: 100px;
 }

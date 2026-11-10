@@ -67,3 +67,7 @@
   cursor: pointer;
   border: 2px solid var(--color-grey);
 }
+
+.product-li-container {
+  margin-left: 220px;
+}

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 function ShowProductList() {
   return (
-    <>
+    <div className="product-list-container-main">
       <h3 className="poducts-label">Προϊόντα</h3>
       <ul>
         {companyNavigateButtons.map((btn) => (
@@ -14,7 +14,7 @@ function ShowProductList() {
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }
 
