@@ -17,9 +17,10 @@ function ShowMoreInfoAboutProducts() {
   if (!selectedProduct) {
     return <h1>Το προϊόν δεν βρέθηκε</h1>;
   }
+
   return (
     <>
-      <Header sectionName="" />
+      <Header sectionName="Πληροφορίες" />
       <main className="main-product-container">
         <div className="image-container">
           <img
@@ -36,8 +37,9 @@ function ShowMoreInfoAboutProducts() {
             </p>
             <p>
               <span className="current-price">
-                {quantityPrice[selectedProduct.name] ??
-                  selectedProduct.price.toFixed(2)}
+                {(
+                  quantityPrice[selectedProduct.name] ?? selectedProduct.price
+                ).toFixed(2)}
               </span>
               <span> € με Φ.Π.Α</span>
             </p>

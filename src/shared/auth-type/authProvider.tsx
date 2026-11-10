@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Dispatch, SetStateAction, ReactNode } from "react";
 import AuthContext from "./authContext";
+import type { ProductObjects } from "./core-types";
 
 type UserChoice = "login" | "create-account" | "recovery";
 type SortChoice = "high" | "low" | "old" | "new";

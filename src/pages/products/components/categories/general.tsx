@@ -18,16 +18,16 @@ export function CartButtonsManager() {
   return (
     <div className="manage-product-buttons">
       <div className="quantity-container">
-        <button className="quantity-button" onClick={DecreaseQuantity}>
+        <button className="quantity-button qbuttons" onClick={DecreaseQuantity}>
           -
         </button>
         <p className="quantity-outcome-paragraph">{quantity}</p>
-        <button className="quantity-button" onClick={AddQuantity}>
+        <button className="quantity-button qbuttons" onClick={AddQuantity}>
           +
         </button>
       </div>
       <div>
-        <button className="add-cart-button">🧺</button>
+        <button className="add-cart-button qbuttons">🧺</button>
       </div>
     </div>
   );

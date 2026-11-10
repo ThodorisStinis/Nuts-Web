@@ -89,7 +89,9 @@ function NutsCategory({
             </div>
 
             <p className="tag-price">
-              {quantityPrice[subCategory.name] ?? subCategory.price.toFixed(2)}
+              {(quantityPrice[subCategory.name] ?? subCategory.price).toFixed(
+                2,
+              )}
               <span> €</span>
             </p>
 
