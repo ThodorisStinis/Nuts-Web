@@ -44,7 +44,7 @@ function LoginPage() {
           ) : (
             "Loading"
           )}
-          <div>
+          <div className="product-list-cont">
             <ShowProductList />
           </div>
         </div>

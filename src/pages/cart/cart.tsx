@@ -1,10 +1,36 @@
 import Header from "../../core/header/header";
 import Footer from "../../core/footer/footer";
+import useAuth from "../../shared/auth-type/useAuth";
 
 function CartPage() {
+  const { cart, setCart, cartQuantity, setCartQuantity } = useAuth();
+
+  function DecreaseQuantity() {
+    if (cartQuantity.pieces >= 2) {
+      setCartQuantity((prev) => ({
+        ...prev,
+        pieces: prev.pieces - 1,
+      }));
+    }
+  }
+
+  function AddQuantity() {
+    if (cartQuantity.pieces <= 29) {
+      setCartQuantity((prev) => ({
+        ...prev,
+        pieces: prev.pieces + 1,
+      }));
+    }
+  }
+
+  function DeleteContainer(name: string) {
+    setCart(cart.filter((product) => product.name != name));
+  }
+
   function submitOrder() {
     alert("Your order has been placed successfully! Please check your email..");
   }
+
   return (
     <>
       <Header sectionName="ΚΑΛΑΘΙ ΑΓΟΡΩΝ" />
@@ -15,13 +41,48 @@ function CartPage() {
             <p className="tags">ΠΡΟΪΟΝΤΑ</p>
           </div>
           <div className="right-label-container">
-            <p className="tags">ΠΟΣΟΤΗΤΑ</p>
+            <p className="tags ">ΠΟΣΟΤΗΤΑ</p>
             <p className="tags">ΣΥΝ. ΚΟΣΤΟΣ</p>
           </div>
         </div>
 
         <div className="user-cart-container">
-          <div>empty cart....</div>
+          <div>
+            {cart.map((product) => (
+              <div
+                key={product.name}
+                className="cart-products-outcome-container"
+              >
+                <div className="cart-delete">
+                  <button
+                    className="cart-delete-button"
+                    onClick={() => DeleteContainer(product.name)}
+                  >
+                    ␡
+                  </button>
+                </div>
+                <div className="cart-products">{product.name}</div>
+                <div className="cart-price">
+                  {product.price * cartQuantity.pieces} €
+                </div>
+                <div className="cart-quantity">
+                  <button
+                    className="manage-cart-quantity"
+                    onClick={AddQuantity}
+                  >
+                    +
+                  </button>
+                  <p className="cart-product-quantity">{cartQuantity.pieces}</p>
+                  <button
+                    className="manage-cart-quantity"
+                    onClick={DecreaseQuantity}
+                  >
+                    −
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="bottom-label-container">

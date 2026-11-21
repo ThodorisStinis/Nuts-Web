@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
 import { headerButtons, rightHeaderButtons } from "./header.config";
+import useAuth from "../../shared/auth-type/useAuth";
 
 type HeaderProps = {
   sectionName: string;
 };
 
 function Header({ sectionName }: HeaderProps) {
+  const { cartQuantity } = useAuth();
+
   return (
     <>
       <nav className="header-nav-container">
@@ -59,7 +62,18 @@ function Header({ sectionName }: HeaderProps) {
                   to={btn.navigateUrl ?? ""}
                   onClick={() => window.scrollTo(0, 0)}
                 >
-                  {btn.title}
+                  {btn.title !== "🛒" ? (
+                    <div className="right-buttons-style">{btn.title}</div>
+                  ) : cartQuantity.pieces > 0 ? (
+                    <div className="button-with-outcome">
+                      {btn.title}
+                      <span className="cart-with-quantity">
+                        {cartQuantity.pieces}
+                      </span>
+                    </div>
+                  ) : (
+                    <div>{btn.title}</div>
+                  )}
                 </Link>
               </ul>
             ))}

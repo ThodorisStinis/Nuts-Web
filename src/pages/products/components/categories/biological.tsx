@@ -1,25 +1,30 @@
 import Footer from "../../../../core/footer/footer";
 import Header from "../../../../core/header/header";
-import type {
-  CurrentChoiceProps,
-  ProductObjects,
-} from "../../../../shared/auth-type/core-types.tsx";
-import { CartButtonsManager, CalculatePrice } from "./general.tsx";
-import { ShowPriceByChoice } from "./general.tsx";
-import { Link, useSearchParams } from "react-router-dom";
-import { biologicalCategory } from "./PRODUCTS.tsx";
+import type { CurrentChoiceProps } from "../../../../shared/auth-type/core-types.tsx";
+import {
+  CartButtonsManager,
+  CalculatePrice,
+  ShowPriceByChoice,
+} from "./general.tsx";
+import { Link } from "react-router-dom";
 import useAuth from "../../../../shared/auth-type/useAuth.tsx";
+import { biologicalCategory } from "./PRODUCTS.tsx";
+import { useSearchParams } from "react-router-dom";
+import { useEffect } from "react";
 
 function BiologicalCategory({ head1 = "Δημητριακά" }: CurrentChoiceProps) {
-  const { quantityPrice, setQuantityPrice } = useAuth();
+  const { quantityPrice, setQuantityPrice, chosenCategory, setChosenCategory } =
+    useAuth();
+
   const [searchParams] = useSearchParams();
-  const category = searchParams.get("category") ?? "flakes";
+  const categories = searchParams.getAll("category");
+  const justFlakes = categories.includes("flakes");
 
-  let choosenCategory: ProductObjects[] = [];
-
-  if (category === "flakes") {
-    choosenCategory = biologicalCategory;
-  }
+  useEffect(() => {
+    if (justFlakes) {
+      setChosenCategory([...biologicalCategory]);
+    }
+  }, [justFlakes, setChosenCategory]);
 
   function flakes() {
     return (
@@ -36,11 +41,13 @@ function BiologicalCategory({ head1 = "Δημητριακά" }: CurrentChoicePro
   return (
     <>
       <Header sectionName="Δημητριακά" />
-
       <div className="header-choices-container">{flakes()}</div>
-      {<ShowPriceByChoice />}
+      <div className="sort-by-container">
+        {ShowPriceByChoice(setChosenCategory)}
+      </div>
+
       <div className="sub-category-products-container">
-        {choosenCategory.map((subCategory, coordinates) => (
+        {chosenCategory.map((subCategory, coordinates) => (
           <div key={coordinates} className="sub-category-container">
             <Link
               to={`/products/${encodeURIComponent(subCategory.category)}/${encodeURIComponent(subCategory.name)}`}
@@ -59,6 +66,7 @@ function BiologicalCategory({ head1 = "Δημητριακά" }: CurrentChoicePro
             </p>
             <select
               className="select-measurement"
+              defaultValue={1000}
               onChange={(e) =>
                 CalculatePrice(
                   subCategory.name,
@@ -73,7 +81,11 @@ function BiologicalCategory({ head1 = "Δημητριακά" }: CurrentChoicePro
               <option value={500}>500 gr</option>
               <option value={1000}>1000 gr</option>
             </select>
-            <CartButtonsManager />
+            <CartButtonsManager
+              name={subCategory.name}
+              price={subCategory.price}
+              productQuantity={1}
+            />
           </div>
         ))}
       </div>

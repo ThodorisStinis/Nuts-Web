@@ -1,9 +1,6 @@
 import Header from "../../../../core/header/header";
 import Footer from "../../../../core/footer/footer";
-import type {
-  CurrentChoiceProps,
-  ProductObjects,
-} from "../../../../shared/auth-type/core-types.tsx";
+import type { CurrentChoiceProps } from "../../../../shared/auth-type/core-types.tsx";
 import useAuth from "../../../../shared/auth-type/useAuth.tsx";
 import { CartButtonsManager, CalculatePrice } from "./general.tsx";
 import { ShowPriceByChoice } from "./general.tsx";
@@ -13,25 +10,43 @@ import {
   dryFruitsCategory,
   noSugarFruitsCategory,
 } from "./PRODUCTS.tsx";
+import { useEffect } from "react";
 
 function DryFruitsCategory({
   head1 = "Αποξηραμένα Φρούτα Χωρίς Ζάχαρη",
   head2 = "Αποξηραμένα Φρούτα Με Ζάχαρη",
   head3 = "Ωσμωτικά Φρούτα Χωρίς Ζάχαρη",
 }: CurrentChoiceProps) {
-  const { quantityPrice, setQuantityPrice } = useAuth();
+  const { quantityPrice, setQuantityPrice, setChosenCategory, chosenCategory } =
+    useAuth();
+
   const [searchParams] = useSearchParams();
-  const category = searchParams.get("category") ?? "fruits-without-sugar";
+  const categories = searchParams.getAll("category");
+  const noSugar = categories.includes("fruits-without-sugar");
+  const fruits = categories.includes("fruits");
+  const osmotically = categories.includes("osmotically-fruits");
 
-  let choosenCategory: ProductObjects[] = [];
-
-  if (category === "fruits-without-sugar") {
-    choosenCategory = noSugarFruitsCategory;
-  } else if (category === "fruits") {
-    choosenCategory = dryFruitsCategory;
-  } else if (category === "osmotically-fruits") {
-    choosenCategory = OSMFruitsCategory;
-  }
+  useEffect(() => {
+    if (noSugar && fruits && osmotically) {
+      setChosenCategory([
+        ...noSugarFruitsCategory,
+        ...dryFruitsCategory,
+        ...OSMFruitsCategory,
+      ]);
+    } else if (noSugar) {
+      setChosenCategory([...noSugarFruitsCategory]);
+    } else if (fruits) {
+      setChosenCategory([...dryFruitsCategory]);
+    } else if (osmotically) {
+      setChosenCategory([...OSMFruitsCategory]);
+    } else {
+      setChosenCategory([
+        ...noSugarFruitsCategory,
+        ...dryFruitsCategory,
+        ...OSMFruitsCategory,
+      ]);
+    }
+  }, [noSugar, fruits, osmotically, setChosenCategory]);
 
   function dryFruits() {
     return (
@@ -59,9 +74,11 @@ function DryFruitsCategory({
     <>
       <Header sectionName="ΑΠΟΞΗΡΑΜΕΝΑ ΦΡΟΥΤΑ" />
       <div className="header-choices-container">{dryFruits()}</div>
-      {<ShowPriceByChoice />}
+      <div className="sort-by-container">
+        {ShowPriceByChoice(setChosenCategory)}
+      </div>
       <div className="sub-category-products-container">
-        {choosenCategory.map((subCategory, coordinates) => (
+        {chosenCategory.map((subCategory, coordinates) => (
           <div key={coordinates} className="sub-category-container">
             <Link
               to={`/products/${encodeURIComponent(subCategory.category)}/${encodeURIComponent(subCategory.name)}`}
@@ -82,6 +99,7 @@ function DryFruitsCategory({
             </p>
             <select
               className="select-measurement"
+              defaultValue={1000}
               onChange={(e) =>
                 CalculatePrice(
                   subCategory.name,
@@ -96,7 +114,11 @@ function DryFruitsCategory({
               <option value={500}>500 gr</option>
               <option value={1000}>1000 gr</option>
             </select>
-            <CartButtonsManager />
+            <CartButtonsManager
+              name={subCategory.name}
+              price={subCategory.price}
+              productQuantity={1}
+            />
           </div>
         ))}
       </div>

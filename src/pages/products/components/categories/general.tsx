@@ -1,16 +1,27 @@
 import { type Dispatch, type SetStateAction, useState } from "react";
+import HandleCart from "../../../cart/handleCart";
+import useAuth from "../../../../shared/auth-type/useAuth";
+import type { valueTypes } from "../../../cart/handleCart";
+import type { ProductObjects } from "../../../../shared/auth-type/core-types";
 
-export function CartButtonsManager() {
+export function CartButtonsManager({
+  name,
+  price,
+  productQuantity,
+}: valueTypes) {
   const [quantity, setQuantity] = useState<number>(1);
+  const { setCart, setCartQuantity } = useAuth();
 
   function DecreaseQuantity() {
     if (quantity >= 2) {
       setQuantity((prev) => prev - 1);
+      setCartQuantity((prev) => ({ ...prev, pieces: prev.pieces - 1 }));
     }
   }
 
   function AddQuantity() {
     setQuantity((prev) => prev + 1);
+    setCartQuantity((prev) => ({ ...prev, pieces: prev.pieces + 1 }));
   }
 
   return (
@@ -25,7 +36,18 @@ export function CartButtonsManager() {
         </button>
       </div>
       <div>
-        <button className="add-cart-button qbuttons">🧺</button>
+        <button
+          className="add-cart-button qbuttons"
+          onClick={() =>
+            HandleCart(setCart, setCartQuantity, {
+              name: name,
+              price: price,
+              productQuantity: productQuantity,
+            })
+          }
+        >
+          🧺
+        </button>
       </div>
     </div>
   );
@@ -43,15 +65,47 @@ export function CalculatePrice(
   }));
 }
 
-export function ShowPriceByChoice() {
+export function ShowByChoice(
+  choice: string,
+  setChosenCategory: Dispatch<SetStateAction<ProductObjects[]>>,
+) {
+  if (choice === "low") {
+    setChosenCategory((prev) =>
+      [...prev].sort((p1, p2) => p1.price - p2.price),
+    );
+  } else if (choice === "high") {
+    setChosenCategory((prev) =>
+      [...prev].sort((p1, p2) => p2.price - p1.price),
+    );
+  } else if (choice === "old") {
+    setChosenCategory((prev) => [...prev].sort((p1, p2) => p1.id - p2.id));
+  } else if (choice === "new") {
+    setChosenCategory((prev) => [...prev].sort((p1, p2) => p2.id - p1.id));
+  } else if (choice === "") {
+    setChosenCategory((prev) => [...prev].sort((p1, p2) => p2.id - p1.id));
+  }
+}
+
+export function ShowPriceByChoice(
+  setChosenCategory: Dispatch<SetStateAction<ProductObjects[]>>,
+) {
+  const [changeChoice, setChangeChoice] = useState<string>("new");
+  console.log(changeChoice);
+
   return (
-    <div className="sort-by-container">
-      <select>
-        <option value="high">Τιμή: Χαμηλή</option>
-        <option value="low">Τιμή: Υψηλή</option>
+    <>
+      <select
+        value={changeChoice}
+        onChange={(e) => {
+          setChangeChoice(e.target.value);
+          ShowByChoice(e.target.value, setChosenCategory);
+        }}
+      >
+        <option value="low">Τιμή: Χαμηλή</option>
+        <option value="high">Τιμή: Υψηλή</option>
         <option value="old">Απο: Παλαιότερα</option>
         <option value="new">Απο: Νεότερα</option>
       </select>
-    </div>
+    </>
   );
 }

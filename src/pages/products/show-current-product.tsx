@@ -61,7 +61,11 @@ function ShowMoreInfoAboutProducts() {
             <option value={500}>500 gr</option>
             <option value={1000}>1000 gr</option>
           </select>
-          <CartButtonsManager />
+          <CartButtonsManager
+            name={selectedProduct.name}
+            price={selectedProduct.price}
+            productQuantity={1}
+          />
           <div className="contact-container">
             <p>Τηλεφωνικές Παραγγελείες:</p>
             <p>(+30) 2310 766 269</p>

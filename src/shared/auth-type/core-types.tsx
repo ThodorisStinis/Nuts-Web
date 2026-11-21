@@ -8,6 +8,7 @@ export type CurrentChoiceProps = {
 };
 
 export type ProductObjects = {
+  id: number;
   image: string;
   name: string;
   category: string;

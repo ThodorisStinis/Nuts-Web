@@ -37,6 +37,9 @@ export const headerButtons: NavButton[] = [
       {
         id: "nuts",
         title: "ΞΗΡΟΙ ΚΑΡΠΟΙ",
+        navigateUrl:
+          "/products/nuts?category=raw-nuts&category=roasted-nuts&category=caramelized-nuts&category=mix-nuts",
+
         children: [
           {
             id: "nuts-0",
@@ -63,6 +66,8 @@ export const headerButtons: NavButton[] = [
       {
         id: "fruits",
         title: "ΑΠΟΞΗΡΑΜΕΝΑ ΦΡΟΥΤΑ",
+        navigateUrl:
+          "/products/dry-fruits?category=fruits-without-sugar&category=fruits&category=osmotically-fruits",
         children: [
           {
             id: "fruits-0",
@@ -84,6 +89,8 @@ export const headerButtons: NavButton[] = [
       {
         id: "chocolates-candy",
         title: "ΣΟΚΟΛΑΤΕΣ - ΖΑΧΑΡΩΔΗ",
+        navigateUrl:
+          "/products/chocolates?category=hand-made-chocolates&category=special-choco",
         children: [
           {
             id: "chocolates-candy-0",
@@ -100,6 +107,7 @@ export const headerButtons: NavButton[] = [
       {
         id: "drinks",
         title: "ΡΟΦΗΜΑΤΑ",
+        navigateUrl: "/products/drinks?category=coffee&category=wines",
         children: [
           {
             id: "drinks-0",
@@ -116,6 +124,7 @@ export const headerButtons: NavButton[] = [
       {
         id: "biological",
         title: "ΒΙΟΛΟΓΙΚΑ",
+        navigateUrl: "/products/biological?category=flakes",
         children: [
           {
             id: "biological-0",

@@ -1,10 +1,11 @@
 .search-main-container {
   margin-bottom: 20px;
   display: flex;
+  justify-content: space-between;
 }
 
 .search-form-container {
-  margin: 22px 40px 0 20px;
+  margin: 22px 40px 0 120px;
 }
 
 .search-form-input {
@@ -27,4 +28,8 @@
 .search-form-button:hover {
   cursor: pointer;
   background-color: var(--color-gold);
+}
+
+.search-product-list-container {
+  margin-right: 100px;
 }

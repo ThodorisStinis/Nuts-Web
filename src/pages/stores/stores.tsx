@@ -49,16 +49,18 @@ function StorePage() {
               </Link>
             </div>
             <div>
-              <span className="number-span">Τηλέφωνο: </span>
-              <span>2310 766 269</span>
+              <span className="number-span tag-store">Τηλέφωνο: </span>
+              <span className="tag-store">2310 766 269</span>
             </div>
             <div>
-              <span className="email-span">Email: </span>
-              <span>nikopolidouNuts@gmail.com</span>
+              <span className="email-span tag-store">Email: </span>
+              <span className="tag-store">nikopolidouNuts@gmail.com</span>
             </div>
             <div>
-              <span className="workTime-span">Ώρες λειτουργίας: </span>
-              <span>
+              <span className="workTime-span tag-store">
+                Ώρες λειτουργίας:{" "}
+              </span>
+              <span className="working-time tag-store">
                 Δευτ.-Παρ.: 09.00-14.00 & 17.00-21.00 |<br />
                 Σαβ.: 09.00-15.00
               </span>
@@ -88,6 +90,11 @@ function StorePage() {
               <img src={shopPhoto08} alt="showed" className="shopPhoto" />
               <img src={shopPhoto09} alt="showed" className="shopPhoto" />
               <img src={shopPhoto10} alt="showed" className="shopPhoto" />
+              <img src={shopPhoto01} alt="showed" className="shopPhoto" />
+              <img src={shopPhoto02} alt="showed" className="shopPhoto" />
+              <img src={shopPhoto03} alt="showed" className="shopPhoto" />
+              <img src={shopPhoto04} alt="showed" className="shopPhoto" />
+              <img src={shopPhoto05} alt="showed" className="shopPhoto" />
             </div>
           )}
         </div>

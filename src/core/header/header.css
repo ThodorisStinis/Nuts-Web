@@ -15,6 +15,8 @@
   align-items: center;
   align-self: center;
   flex-direction: column;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .headers-area {
@@ -116,4 +118,26 @@ li {
 
 .top-left-label-container {
   display: flex;
+}
+
+.button-with-outcome {
+  display: flex;
+}
+
+.cart-with-quantity {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: bold;
+  border: 1px solid white;
+  height: 20px;
+  width: 20px;
+  border-radius: 40px;
+  background-color: white;
+  margin: 0 0 0 1px;
+  color: black;
+}
+.right-header-button a:hover {
+  color: black;
 }

@@ -1,9 +1,6 @@
 import Header from "../../../../core/header/header.tsx";
 import Footer from "../../../../core/footer/footer.tsx";
-import type {
-  CurrentChoiceProps,
-  ProductObjects,
-} from "../../../../shared/auth-type/core-types.tsx";
+import type { CurrentChoiceProps } from "../../../../shared/auth-type/core-types.tsx";
 import useAuth from "../../../../shared/auth-type/useAuth.tsx";
 import {
   CartButtonsManager,
@@ -17,6 +14,7 @@ import {
   caramelizedNutsCategory,
   mixNutsCategory,
 } from "./PRODUCTS.tsx";
+import { useEffect } from "react";
 
 function NutsCategory({
   head1 = "Ωμοί Ξηροί Καρποί",
@@ -24,20 +22,41 @@ function NutsCategory({
   head3 = "Καραμελωμένοι Ξηροί Καρποί",
   head4 = "Μιξ Ξηρών Καρπών",
 }: CurrentChoiceProps) {
-  const { quantityPrice, setQuantityPrice } = useAuth();
-  const [searchParams] = useSearchParams();
-  const category = searchParams.get("category") ?? "raw-nuts";
-  let choosenCategory: ProductObjects[] = [];
+  const { quantityPrice, setQuantityPrice, setChosenCategory, chosenCategory } =
+    useAuth();
 
-  if (category === "raw-nuts") {
-    choosenCategory = rawNutsCategory;
-  } else if (category === "roasted-nuts") {
-    choosenCategory = roastedNutsCategory;
-  } else if (category === "caramelized-nuts") {
-    choosenCategory = caramelizedNutsCategory;
-  } else if (category === "mix-nuts") {
-    choosenCategory = mixNutsCategory;
-  }
+  const [searchParams] = useSearchParams();
+  const categories = searchParams.getAll("category");
+  const rawNuts = categories.includes("raw-nuts");
+  const roastedNuts = categories.includes("roasted-nuts");
+  const caramelizedNuts = categories.includes("caramelized-nuts");
+  const mixNuts = categories.includes("mix-nuts");
+
+  useEffect(() => {
+    if (rawNuts && roastedNuts && caramelizedNuts && mixNuts) {
+      setChosenCategory([
+        ...rawNutsCategory,
+        ...roastedNutsCategory,
+        ...caramelizedNutsCategory,
+        ...mixNutsCategory,
+      ]);
+    } else if (rawNuts) {
+      setChosenCategory([...rawNutsCategory]);
+    } else if (roastedNuts) {
+      setChosenCategory([...roastedNutsCategory]);
+    } else if (caramelizedNuts) {
+      setChosenCategory([...caramelizedNutsCategory]);
+    } else if (mixNuts) {
+      setChosenCategory([...mixNutsCategory]);
+    } else {
+      setChosenCategory([
+        ...rawNutsCategory,
+        ...roastedNutsCategory,
+        ...caramelizedNutsCategory,
+        ...mixNutsCategory,
+      ]);
+    }
+  }, [rawNuts, mixNuts, caramelizedNuts, roastedNuts, setChosenCategory]);
 
   function nuts() {
     return (
@@ -73,9 +92,11 @@ function NutsCategory({
     <>
       <Header sectionName="Ξηροί Καρποί" />
       <div className="header-choices-container">{nuts()}</div>
-      <ShowPriceByChoice />
+      <div className="sort-by-container">
+        {ShowPriceByChoice(setChosenCategory)}
+      </div>
       <div className="sub-category-products-container">
-        {choosenCategory.map((subCategory) => (
+        {chosenCategory.map((subCategory) => (
           <div key={subCategory.name} className="sub-category-container">
             <Link
               to={`/products/${encodeURIComponent(subCategory.category)}/${encodeURIComponent(subCategory.name)}`}
@@ -97,6 +118,7 @@ function NutsCategory({
 
             <select
               className="select-measurement"
+              defaultValue={1000}
               onChange={(e) =>
                 CalculatePrice(
                   subCategory.name,
@@ -111,11 +133,14 @@ function NutsCategory({
               <option value={500}>500 gr</option>
               <option value={1000}>1000 gr</option>
             </select>
-            <CartButtonsManager />
+            <CartButtonsManager
+              name={subCategory.name}
+              price={subCategory.price}
+              productQuantity={1}
+            />
           </div>
         ))}
       </div>
-
       <Footer />
     </>
   );

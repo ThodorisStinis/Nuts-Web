@@ -1,30 +1,36 @@
 import Header from "../../../../core/header/header";
 import Footer from "../../../../core/footer/footer";
-import type {
-  CurrentChoiceProps,
-  ProductObjects,
-} from "../../../../shared/auth-type/core-types.tsx";
+import type { CurrentChoiceProps } from "../../../../shared/auth-type/core-types.tsx";
 import useAuth from "../../../../shared/auth-type/useAuth.tsx";
 import { CartButtonsManager, CalculatePrice } from "./general.tsx";
-import { ShowPriceByChoice } from "./general.tsx";
 import { useSearchParams, Link } from "react-router-dom";
 import { winesCategory, drinksCategory } from "./PRODUCTS.tsx";
+import { ShowPriceByChoice } from "./general.tsx";
+import { useEffect } from "react";
 
 function DrinksCategory({
   head1 = "Καφές",
   head2 = "Ποτά",
 }: CurrentChoiceProps) {
-  const { quantityPrice, setQuantityPrice } = useAuth();
+  const { quantityPrice, setQuantityPrice, setChosenCategory, chosenCategory } =
+    useAuth();
+
   const [searchParams] = useSearchParams();
-  const category = searchParams.get("category") ?? "coffee";
+  const categories = searchParams.getAll("category");
+  const wines = categories.includes("wines");
+  const coffee = categories.includes("coffee");
 
-  let choosenCategory: ProductObjects[] = [];
-
-  if (category === "coffee") {
-    choosenCategory = drinksCategory;
-  } else if (category === "wines") {
-    choosenCategory = winesCategory;
-  }
+  useEffect(() => {
+    if (wines && coffee) {
+      setChosenCategory([...winesCategory, ...drinksCategory]);
+    } else if (coffee) {
+      setChosenCategory([...drinksCategory]);
+    } else if (wines) {
+      setChosenCategory([...winesCategory]);
+    } else {
+      setChosenCategory([...winesCategory, ...drinksCategory]);
+    }
+  }, [coffee, wines, setChosenCategory]);
 
   function drinks() {
     return (
@@ -47,9 +53,11 @@ function DrinksCategory({
     <>
       <Header sectionName="ΡΟΦΗΜΑΤΑ" />
       <div className="header-choices-container">{drinks()}</div>
-      {<ShowPriceByChoice />}
+      <div className="sort-by-container">
+        {ShowPriceByChoice(setChosenCategory)}
+      </div>
       <div className="sub-category-products-container">
-        {choosenCategory.map((subCategory, coordinates) => (
+        {chosenCategory.map((subCategory, coordinates) => (
           <div key={coordinates} className="sub-category-container">
             <Link
               to={`/products/${encodeURIComponent(subCategory.category)}/${encodeURIComponent(subCategory.name)}`}
@@ -69,6 +77,7 @@ function DrinksCategory({
             </p>
             <select
               className="select-measurement"
+              defaultValue={1000}
               onChange={(e) =>
                 CalculatePrice(
                   subCategory.name,
@@ -83,7 +92,11 @@ function DrinksCategory({
               <option value={500}>500 gr</option>
               <option value={1000}>1000 gr</option>
             </select>
-            <CartButtonsManager />
+            <CartButtonsManager
+              name={subCategory.name}
+              price={subCategory.price}
+              productQuantity={1}
+            />
           </div>
         ))}
       </div>

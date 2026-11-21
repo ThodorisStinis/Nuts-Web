@@ -38,12 +38,36 @@ function ProductPage() {
       <Header sectionName="ΠΡΟΪΟΝΤΑ" />
 
       <div className="food-category-container">
-        {createCategory(apoxiramena, "Αποξηραμένα", "dry-fruits")}
-        {createCategory(flakes, "Δημητριακά", "biological")}
-        {createCategory(bio, "Βιολογικά", "biological")}
-        {createCategory(ksiroiKarpoi, "Ξηροί Καρποί", "nuts")}
-        {createCategory(rofimata, "Ροφήματα", "drinks")}
-        {createCategory(sokolates, "Σοκολάτες", "chocolates")}
+        {createCategory(
+          apoxiramena,
+          "Αποξηραμένα",
+          "/products/dry-fruits?category=fruits-without-sugar&category=fruits&category=osmotically-fruits",
+        )}
+        {createCategory(
+          flakes,
+          "Δημητριακά",
+          "/products/biological?category=flakes",
+        )}
+        {createCategory(
+          bio,
+          "Βιολογικά",
+          "/products/biological?category=flakes",
+        )}
+        {createCategory(
+          ksiroiKarpoi,
+          "Ξηροί Καρποί",
+          "/products/nuts?category=raw-nuts&category=roasted-nuts&category=caramelized-nuts&category=mix-nuts",
+        )}
+        {createCategory(
+          rofimata,
+          "Ροφήματα",
+          "/products/drinks?category=coffee&category=wines",
+        )}
+        {createCategory(
+          sokolates,
+          "Σοκολάτες",
+          "/products/chocolates?category=hand-made-chocolates&category=special-choco",
+        )}
       </div>
       <Footer />
     </main>
