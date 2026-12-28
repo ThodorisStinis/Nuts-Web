@@ -90,7 +90,6 @@ export function ShowPriceByChoice(
   setChosenCategory: Dispatch<SetStateAction<ProductObjects[]>>,
 ) {
   const [changeChoice, setChangeChoice] = useState<string>("new");
-  console.log(changeChoice);
 
   return (
     <>

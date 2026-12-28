@@ -1,75 +1,54 @@
-# React + TypeScript + Vite
+# Nuts Web — E-commerce Front-End Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A multi-page e-commerce website concept for a nuts and dried-fruit store, built with **React, TypeScript, and CSS**. This personal project focuses on building reusable UI components, organizing product categories, and implementing interactive shopping features.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Multi-page navigation using React Router.
+- Product browsing through dedicated categories such as nuts, dried fruit, chocolates, and drinks.
+- Product detail pages and a search interface.
+- Shopping cart interface with quantity controls and item removal.
+- Shared application state using React Context.
+- Additional informational pages for company details, contact, shipping, and store policies.
 
-## React Compiler
+## Screenshots
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Homepage
 
-## Expanding the ESLint configuration
+![Nuts Web homepage](screenshots/nuts-web1.png)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React
+- TypeScript
+- React Router
+- CSS
+- Vite
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Run Locally
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Requirements:** Node.js and npm.
 
+```bash
+git clone https://github.com/ThodorisStinis/Nuts-Web.git
+cd Nuts-Web
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open the local address displayed in the terminal (usually `http://localhost:5173`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+To create a production build:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run build
+npm run preview
 ```
+
+## Project Scope
+
+This is a **front-end portfolio project**, not a production online store. Product browsing and cart interactions are for demonstration purposes. The checkout confirmation is a UI simulation; there is no real payment processing or order-submission backend.
+
+## Author
+
+**Theodoros Stinis** — [GitHub](https://github.com/ThodorisStinis)
