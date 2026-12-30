@@ -57,9 +57,7 @@ function StorePage() {
               <span className="tag-store">nikopolidouNuts@gmail.com</span>
             </div>
             <div>
-              <span className="workTime-span tag-store">
-                Ώρες λειτουργίας:{" "}
-              </span>
+              <span className="workTime-span tag-store">Ώρες λειτουργίας:</span>
               <span className="working-time tag-store">
                 Δευτ.-Παρ.: 09.00-14.00 & 17.00-21.00 |<br />
                 Σαβ.: 09.00-15.00
